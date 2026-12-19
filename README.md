@@ -1,15 +1,15 @@
 # Studyz
 
-A responsive flashcard study application built with plain HTML, CSS, JavaScript, Node.js, and Express.
+A responsive flashcard study app built with plain HTML, CSS, JavaScript, Node.js, and Express.
 
 ## Features
 
-- Create, edit, and delete flashcards
-- Search cards and filter by learning or mastered status
+- Create, edit, delete, search, and filter flashcards
 - Study cards one at a time
-- Save cards and progress in browser storage
-- Track mastered cards, reviews, and study streaks
-- Validate card submissions through an Express API route
+- Mark cards as mastered
+- Track reviews and study streaks
+- Persist cards and preferences in browser localStorage
+- Validate card submissions through an Express route
 
 ## Run locally
 
@@ -20,8 +20,4 @@ A responsive flashcard study application built with plain HTML, CSS, JavaScript,
 
 ## Deployment
 
-The project includes `vercel.json` for Vercel deployment. Connect one public GitHub repository to Vercel and enable automatic redeploys on pushes.
-
-## Advanced feature
-
-Browser storage: cards, theme preference, and study statistics persist in `localStorage` across page reopenings and deployments.
+Connect this public GitHub repository to Vercel. Vercel should use `server.js` as the server entry point and `public/` for static files.

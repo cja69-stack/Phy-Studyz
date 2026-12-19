@@ -36,19 +36,14 @@ app.use((error, request, response, next) => {
   if (error instanceof SyntaxError && error.status === 400 && 'body' in error) {
     return response.status(400).json({ error: 'Malformed JSON input.' });
   }
-
   if (error.type === 'entity.too.large') {
     return response.status(413).json({ error: 'Request body is too large.' });
   }
-
-  console.error(error);
   return response.status(500).json({ error: 'Server error.' });
 });
 
 if (require.main === module) {
-  app.listen(port, () => {
-    console.log(`Studyz running at http://localhost:${port}`);
-  });
+  app.listen(port, () => console.log(`Studyz running at http://localhost:${port}`));
 }
 
 module.exports = app;
