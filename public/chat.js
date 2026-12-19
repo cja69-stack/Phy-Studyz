@@ -243,7 +243,38 @@ const l1Test = [
 let activeLesson = 'l1';
 
 const lessonContent = {
-  l2: { title:'Moving in a Straight Line', eyebrow:'Section 2 · Kinematics', intro:'Motion in one dimension describes how position changes along a straight line.', sections:[['Position and displacement','Displacement is the change in position: Δx = x − x₀.'],['Velocity','Velocity describes how position changes with time and includes direction.'],['Acceleration','Acceleration describes how velocity changes with time.'],['Constant acceleration','Use constant-acceleration equations only when acceleration stays constant.']], example:{given:'A bicycle starts at rest and accelerates at 2 m/s² for 6 s.',calculation:'v = v₀ + at = 0 + (2)(6)',answer:'12 m/s',interpretation:'The bicycle moves at 12 m/s in the positive direction.'}, warning:'Include direction and the correct unit for position, velocity, or acceleration.', flashcards:[['What is displacement?',['Total path length','Change in position','Elapsed time'],1],['Which quantity includes direction?',['Distance','Speed','Velocity'],2],['What does acceleration measure?',['Change in velocity','Change in position only','Change in mass'],0]], test:[['A cart changes velocity from 2 to 8 m/s in 3 s. Acceleration is:',['2 m/s²','6 m/s²','10 m/s²'],0],['Which quantity is displacement?',['Δx','Speed','Time'],0],['Constant acceleration means velocity changes by:',['The same amount each second','No amount','An increasing amount'],0]] },
+  l2: {
+    title:'Moving in a Straight Line',
+    eyebrow:'Section 2 · Motion in One Dimension',
+    intro:'Straight-line motion describes where an object is, how its position changes, and how quickly that change happens.',
+    sections:[
+      ['Position','Position identifies an object’s location on a chosen axis. The origin is the reference point, positive and negative directions describe which side of the origin the object is on, and position is measured in length units such as meters.'],
+      ['Displacement','Displacement is the change in position: Δx = x₂ − x₁. A positive result means movement in the positive direction, while a negative result means movement in the negative direction.'],
+      ['Average velocity','Average velocity is displacement divided by elapsed time: v̄ = Δx/Δt = (x₂ − x₁)/(t₂ − t₁). It includes direction and may be positive or negative.'],
+      ['Average speed','Average speed is total distance traveled divided by elapsed time. Speed does not use direction, so it is always reported as a positive magnitude. Distance and displacement are equal only for motion that stays in one direction.'],
+      ['Instantaneous velocity','Instantaneous velocity describes how fast and in which direction an object moves at one moment. It is the average velocity measured across a very small time interval.'],
+      ['Instantaneous speed','Instantaneous speed is the magnitude of instantaneous velocity. It answers “how fast” without giving a direction.'],
+      ['Constant velocity','When velocity stays constant, position changes at a steady rate: x(t) = x₀ + vt. This equation gives the position after time t when the initial position is x₀ and the velocity is v.'],
+      ['Average acceleration','Average acceleration is the change in velocity divided by elapsed time: ā = Δv/Δt = (v₂ − v₁)/(t₂ − t₁). Its SI unit is meters per second squared, m/s².'],
+      ['Instantaneous acceleration','Instantaneous acceleration is the rate at which velocity changes at a particular moment. It is found from average acceleration as Δt approaches zero.']
+    ],
+    example:{given:'A ball moves from x₁ = −2 m to x₂ = +3 m.',calculation:'Δx = x₂ − x₁ = (+3) − (−2) = +5 m',answer:'+5 m',interpretation:'The displacement is 5 meters in the positive direction; two minus signs result in addition.'},
+    warning:'Use a chosen origin and positive direction consistently. Report displacement and velocity with signs, and give speed, distance, and time their correct units.',
+    flashcards:[
+      ['What does position describe?',['Where an object is relative to an origin','How much distance it traveled','How fast it accelerates'],0],
+      ['What is displacement?',['The change in position','The total distance traveled','The change in speed'],0],
+      ['Which formula gives average velocity?',['Δx/Δt','Δt/Δx','x₁ + x₂'],0],
+      ['How is average speed different from average velocity?',['Speed ignores direction','Speed includes displacement','Speed uses acceleration'],0],
+      ['What is the unit of acceleration?',['m/s²','m/s','m'],0]
+    ],
+    test:[
+      ['A ball moves from −2 m to +3 m. What is its displacement?',['+5 m','−5 m','+1 m'],0],
+      ['Which quantity includes direction?',['Distance','Speed','Velocity'],2],
+      ['An object moves 20 m in 5 s. Its average speed is:',['4 m/s','15 m/s','25 m/s'],0],
+      ['For constant velocity, position is found with:',['x = x₀ + vt','v = at²','x = v/t'],0],
+      ['Average acceleration is:',['Δv/Δt','Δx/Δt','Δt/Δx'],0]
+    ]
+  },
   l3: { title:'Vectors and 2D Motion', eyebrow:'Section 3 · Vector Analysis', intro:'Vectors have magnitude and direction and can be resolved into components.', sections:[['Magnitude and direction','Magnitude is size; direction identifies where the vector points.'],['Components','Use F cos θ for x and F sin θ for y.'],['Adding vectors','Add components along the same axis, then combine the result.'],['Two-dimensional motion','Horizontal and vertical motion can be analyzed separately.']], example:{given:'A displacement has 3 m east and 4 m north components.',calculation:'R = √(3² + 4²)',answer:'5 m',interpretation:'The resultant displacement is 5 m northeast.'}, warning:'Resolve vector directions into components before adding.', flashcards:[['A vector has:',['Magnitude and direction','Mass and volume','Speed and time'],0],['The x-component is:',['F cos θ','F sin θ','F tan θ'],0],['Vector components are added:',['By matching axes','By magnitude only','All at once'],0]], test:[['A 3 m and 4 m perpendicular sum has magnitude:',['5 m','7 m','12 m'],0],['The y-component is:',['F cos θ','F sin θ','F/t'],1],['Which is a scalar?',['Velocity','Force','Mass'],2]] },
   l4: { title:'Newton’s Motion Laws', eyebrow:'Section 4 · Newtonian Mechanics', intro:'Newton’s laws connect forces, mass, and acceleration.', sections:[['First law','An object maintains constant velocity unless a net force acts.'],['Second law','Net force equals mass times acceleration: ΣF = ma.'],['Third law','Every force has an equal and opposite interaction force.'],['Free-body diagrams','Draw every force on one object and sum forces by axis.']], example:{given:'A 4 kg object has a 12 N net force.',calculation:'a = ΣF/m = 12/4',answer:'3 m/s²',interpretation:'The object accelerates in the net-force direction.'}, warning:'Sum forces on only one chosen object.', flashcards:[['Newton’s second law:',['ΣF = ma','F = mv','W = mg'],0],['Zero net force means:',['Constant velocity','Always zero velocity','Always acceleration'],0],['Third-law pairs act on:',['Different objects','The same object','Only the heavier object'],0]], test:[['Newton’s second law is:',['ΣF = ma','p = mv','W = Fd'],0],['Zero net force gives:',['Constant velocity','Increasing velocity','Negative acceleration'],0],['Third-law pairs are:',['Equal and opposite','Unequal','Parallel with no direction'],0]] },
   l5: { title:'Forces in Action', eyebrow:'Section 5 · Forces', intro:'Different forces combine to determine net force and motion.', sections:[['Normal force','Normal force is perpendicular to a surface.'],['Friction','Friction opposes relative motion or impending motion.'],['Tension','Tension pulls along ropes or cables.'],['Gravity','Weight near Earth is W = mg.']], example:{given:'A 5 kg object has 15 N net force.',calculation:'a = ΣF/m = 15/5',answer:'3 m/s²',interpretation:'The object accelerates at 3 m/s² in the net-force direction.'}, warning:'Check force directions and units before summing.', flashcards:[['Normal force acts:',['Perpendicular to a surface','Always downward','Along motion only'],0],['Kinetic friction opposes:',['Motion','Mass','Time'],0],['Weight is:',['mg','mv','ma/t'],0]], test:[['A 5 kg object has 15 N net force. Acceleration is:',['3 m/s²','75 m/s²','10 m/s²'],0],['Normal force is perpendicular to:',['A surface','Gravity only','Time'],0],['Weight formula is:',['mg','mv','F/t'],0]] },
@@ -481,7 +512,7 @@ document.querySelectorAll('.lesson-nav-item').forEach(button => {
           <p>${escapeHtml(section[1])}</p>
         </section>`).join('')}
       <section class="lesson-section">
-        <h3>5. Worked example</h3>
+        <h3>10. Worked example</h3>
         <div class="worked-example">
           <div class="worked-row"><span>Given</span><strong>${escapeHtml(lesson.example.given)}</strong></div>
           <div class="worked-row"><span>Calculation</span><strong>${escapeHtml(lesson.example.calculation)}</strong></div>
@@ -490,7 +521,7 @@ document.querySelectorAll('.lesson-nav-item').forEach(button => {
         </div>
       </section>
       <section class="lesson-section warning-section">
-        <h3>6. Always check units and directions</h3>
+        <h3>11. Always check units and directions</h3>
         <p>${escapeHtml(lesson.warning)}</p>
       </section>
       <div class="lesson-actions">
