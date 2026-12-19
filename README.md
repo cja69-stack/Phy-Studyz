@@ -18,6 +18,10 @@ A responsive flashcard study app built with plain HTML, CSS, JavaScript, Node.js
 3. Run `npm start`.
 4. Open `http://localhost:3000`.
 
+## Live website
+
+https://studyz-omega.vercel.app
+
 ## Deployment
 
-Connect this public GitHub repository to Vercel. Vercel should use `server.js` as the server entry point and `public/` for static files.
+This project is deployed on Vercel and redeploys automatically when changes are pushed to the `main` branch. Vercel uses `server.js` as the server entry point and `public/` for static files.
