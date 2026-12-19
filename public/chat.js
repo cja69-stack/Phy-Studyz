@@ -133,6 +133,8 @@ function showChatPage() {
   aboutView.hidden = true;
   welcomePanel.hidden = false;
   if (messagesElement) messagesElement.hidden = true;
+  activeLesson = 'l1';
+  currentFlashcard = 0;
   chatTitle.textContent = '1 — Basic Quantities and SI Units';
   renderStudyTool('flashcards');
 }
@@ -241,314 +243,20 @@ const l1Test = [
 let activeLesson = 'l1';
 
 const lessonContent = {
-  l2: {
-    title: 'Moving in a Straight Line', eyebrow: 'Section 2 · Kinematics',
-    intro: 'Motion in one dimension describes how position changes along a straight line. Direction is represented with positive and negative signs.',
-    sections: [
-      { title: 'Position and displacement', text: 'Position tells where an object is. Displacement is the change in position: Δx = x − x₀.' },
-      { title: 'Velocity', text: 'Velocity describes how quickly position changes and includes direction. Average velocity is displacement divided by elapsed time.' },
-      { title: 'Acceleration', text: 'Acceleration describes how velocity changes with time. It can mean speeding up, slowing down, or changing direction.' },
-      { title: 'Constant-acceleration equations', text: 'Use a constant-acceleration equation only when acceleration remains constant. Choose the equation that includes the known variables and unknown.' }
-    ],
-    example: { given: 'A bicycle starts from rest and accelerates at 2 m/s² for 6 s.', calculation: 'v = v₀ + at = 0 + (2)(6)', answer: '12 m/s', interpretation: 'The bicycle moves at 12 m/s in the chosen positive direction after 6 seconds.' },
-    warning: 'Always include direction and the correct unit for position, velocity, or acceleration.',
-    flashcards: [
-      { front: 'What is displacement?', options: ['Total path length', 'Change in position', 'Elapsed time'], answer: 1 },
-      { front: 'Which quantity includes direction?', options: ['Distance', 'Speed', 'Velocity'], answer: 2 },
-      { front: 'What does acceleration measure?', options: ['Change in velocity', 'Change in position only', 'Change in mass'], answer: 0 }
-    ],
-    test: [
-      { question: 'A cart changes velocity from 2 m/s to 8 m/s in 3 s. What is acceleration?', options: ['2 m/s²', '6 m/s²', '10 m/s²'], answer: 0 },
-      { question: 'Which quantity is displacement?', options: ['Δx', 'Speed', 'Time'], answer: 0 },
-      { question: 'Constant acceleration means velocity changes by what amount each second?', options: ['An increasing amount', 'The same amount', 'No amount'], answer: 1 }
-    ]
-  },
-  l3: {
-    title: 'Vectors and 2D Motion', eyebrow: 'Section 3 · Vector Analysis',
-    intro: 'Vectors have both magnitude and direction. In Physics 1, vectors are commonly broken into horizontal and vertical components.',
-    sections: [
-      { title: 'Magnitude and direction', text: 'Magnitude is the size of a vector. Direction identifies where the vector points.' },
-      { title: 'Components', text: 'A vector can be written with x- and y-components using cosine and sine.' },
-      { title: 'Adding vectors', text: 'Add components from the same axis. Then combine the resulting components.' },
-      { title: 'Vector subtraction', text: 'Subtracting a vector means adding a vector with the opposite direction.' }
-    ],
-    example: { given: 'A displacement has components 3 m east and 4 m north.', calculation: 'R = √(3² + 4²)', answer: '5 m', interpretation: 'The resultant displacement is 5 m northeast.' },
-    warning: 'Do not add vector directions as if they were ordinary numbers. Resolve components first.',
-    flashcards: [
-      { front: 'A vector has which two properties?', options: ['Magnitude and direction', 'Mass and volume', 'Speed and time'], answer: 0 },
-      { front: 'How do you find the x-component of a vector at angle θ?', options: ['F sin θ', 'F cos θ', 'F tan θ'], answer: 1 },
-      { front: 'How should vector components be added?', options: ['All at once', 'By matching axes', 'Only by magnitude'], answer: 1 }
-    ],
-    test: [
-      { question: 'What is the magnitude of a 3 m and 4 m perpendicular vector sum?', options: ['5 m', '7 m', '12 m'], answer: 0 },
-      { question: 'Which formula finds the y-component?', options: ['F cos θ', 'F sin θ', 'F/t'], answer: 1 },
-      { question: 'Which quantity is not a vector?', options: ['Velocity', 'Force', 'Mass'], answer: 2 }
-    ]
-  },
-  l4: {
-    title: 'Newton’s Motion Laws', eyebrow: 'Section 4 · Newtonian Mechanics',
-    intro: 'Newton’s laws describe how forces change motion. They connect force, mass, acceleration, and interactions between objects.',
-    sections: [
-      { title: 'Newton’s first law', text: 'An object maintains constant velocity unless a net external force acts on it.' },
-      { title: 'Newton’s second law', text: 'Net force equals mass times acceleration: ΣF = ma.' },
-      { title: 'Newton’s third law', text: 'When one object exerts a force on another, the second object exerts an equal and opposite force.' },
-      { title: 'Free-body diagrams', text: 'Draw forces acting on one object, choose axes, sum forces, and solve for acceleration or an unknown force.' }
-    ],
-    example: { given: 'A 4 kg object has a 12 N net force.', calculation: 'a = ΣF/m = 12/4', answer: '3 m/s²', interpretation: 'The object accelerates at 3 m/s² in the direction of the net force.' },
-    warning: 'A net force is the vector sum of forces acting on one chosen object.',
-    flashcards: [
-      { front: 'Newton’s second law equation:', options: ['ΣF = ma', 'F = mv', 'W = mg'], answer: 0 },
-      { front: 'The first law concerns:', options: ['Constant velocity', 'Energy conservation', 'Angular momentum'], answer: 0 },
-      { front: 'Third-law force pairs act on:', options: ['Different objects', 'One object', 'Only the heavier object'], answer: 0 }
-    ],
-    test: [
-      { question: 'Newton’s second law is:', options: ['ΣF = ma', 'p = mv', 'W = Fd'], answer: 0 },
-      { question: 'An object with zero net force has:', options: ['Constant velocity', 'Always zero velocity', 'Always acceleration'], answer: 0 },
-      { question: 'Third-law pairs are:', options: ['Equal and opposite', 'Unequal and parallel', 'Only gravitational'], answer: 0 }
-    ]
-  },
-  l5: {
-    title: 'Forces in Action', eyebrow: 'Section 5 · Forces',
-    intro: 'Newton’s laws connect forces, mass, and acceleration. Free-body diagrams help show every force acting on one object.',
-    sections: [
-      { title: 'First law', text: 'An object maintains constant velocity unless acted on by a nonzero net force.' },
-      { title: 'Second law', text: 'Net force equals mass times acceleration: ΣF = ma.' },
-      { title: 'Third law', text: 'Forces between two objects occur in equal-magnitude, opposite-direction pairs.' },
-      { title: 'Applying the laws', text: 'Choose an object, draw forces, select axes, sum forces, and solve for unknowns.' }
-    ],
-    example: { given: 'A 5 kg object experiences a 10 N net force.', calculation: 'a = ΣF/m = 10/5', answer: '2 m/s²', interpretation: 'The object accelerates at 2 m/s² in the net-force direction.' },
-    warning: 'Check signs, units, and whether every force is acting on the chosen object.',
-    flashcards: [
-      { front: 'Which equation represents Newton’s second law?', options: ['ΣF = ma', 'F = mg', 'p = mv'], answer: 0 },
-      { front: 'Newton’s third-law force pair acts on:', options: ['The same object', 'Two different objects', 'Only the heavier object'], answer: 1 },
-      { front: 'Zero net force produces:', options: ['Constant velocity', 'Always zero velocity', 'Always acceleration'], answer: 0 }
-    ],
-    test: [
-      { question: 'A 5 kg box has 15 N net force. What is acceleration?', options: ['3 m/s²', '75 m/s²', '10 m/s²'], answer: 0 },
-      { question: 'Newton’s second law is:', options: ['F = mv', 'ΣF = ma', 'W = ma'], answer: 1 },
-      { question: 'Third-law pairs act on:', options: ['The same object', 'Different objects', 'Only one object'], answer: 1 }
-    ]
-  },
-  l6: {
-    title: 'Solving with Newton’s Laws', eyebrow: 'Section 6 · Forces',
-    intro: 'Force applications combine free-body diagrams, vector components, and Newton’s second law to solve motion problems.',
-    sections: [
-      { title: 'Contact forces', text: 'Identify normal, friction, tension, and applied forces acting on the chosen object.' },
-      { title: 'Inclined surfaces', text: 'Choose axes along and perpendicular to the incline so gravity can be resolved into components.' },
-      { title: 'Connected objects', text: 'Analyze each object separately and use the same acceleration magnitude for connected motion.' },
-      { title: 'Friction', text: 'Static friction prevents motion; kinetic friction opposes motion. Use f ≤ μN or f = μN as appropriate.' }
-    ],
-    example: { given: 'A 10 kg block has a 40 N applied force and 10 N friction opposing it.', calculation: 'a = (40 − 10)/10', answer: '3 m/s²', interpretation: 'The block accelerates in the direction of the larger applied force.' },
-    warning: 'Keep all forces on the selected object and use the correct sign for each axis.',
-    flashcards: [
-      { front: 'What direction does kinetic friction act?', options: ['With motion', 'Opposite motion', 'Upward only'], answer: 1 },
-      { front: 'On an incline, why resolve gravity?', options: ['To align components with the axes', 'To remove gravity', 'To change the mass'], answer: 0 },
-      { front: 'Connected objects usually share:', options: ['Acceleration magnitude', 'Different masses', 'No forces'], answer: 0 }
-    ],
-    test: [
-      { question: 'A 10 kg block has 30 N net force. Acceleration is:', options: ['3 m/s²', '300 m/s²', '0.33 m/s²'], answer: 0 },
-      { question: 'Static friction is used when the object:', options: ['Slides', 'Does not slide', 'Moves at constant acceleration'], answer: 1 },
-      { question: 'The normal force acts:', options: ['Along a surface', 'Perpendicular to a surface', 'Always downward'], answer: 1 }
-    ]
-  },
-  l7: {
-    title: 'Motion Around a Circle', eyebrow: 'Section 7 · Circular Kinematics',
-    intro: 'Circular motion describes objects moving along curved paths. A net inward acceleration changes the direction of velocity.',
-    sections: [
-      { title: 'Period and frequency', text: 'Period is time for one revolution; frequency is revolutions per unit time.' },
-      { title: 'Tangential speed', text: 'For uniform circular motion, v = 2πr/T.' },
-      { title: 'Centripetal acceleration', text: 'The inward acceleration is a_c = v²/r.' },
-      { title: 'Centripetal force', text: 'Centripetal force is the inward net force required for circular motion: F_c = mv²/r.' }
-    ],
-    example: { given: 'A 2 kg object moves at 4 m/s in a 2 m radius circle.', calculation: 'F_c = mv²/r = (2)(16)/2', answer: '16 N', interpretation: 'An inward net force of 16 N keeps the object in the circle.' },
-    warning: 'Centripetal force is a net-force requirement, not a separate force drawn on every diagram.',
-    flashcards: [
-      { front: 'Centripetal acceleration points:', options: ['Outward', 'Inward', 'Tangentially'], answer: 1 },
-      { front: 'Which formula gives centripetal acceleration?', options: ['v²/r', 'mv', '2πr'], answer: 0 },
-      { front: 'Tangential speed formula is:', options: ['v = 2πr/T', 'v = rT', 'v = 2πT/r'], answer: 0 }
-    ],
-    test: [
-      { question: 'An object at radius 2 m moves at 4 m/s. Centripetal acceleration is:', options: ['8 m/s²', '2 m/s²', '16 m/s²'], answer: 0 },
-      { question: 'Which force direction keeps circular motion?', options: ['Outward', 'Inward', 'Downward only'], answer: 1 },
-      { question: 'Period is the:', options: ['Time for one revolution', 'Number of revolutions', 'Centripetal force'], answer: 0 }
-    ]
-  },
-  l8: {
-    title: 'Work and Energy Basics', eyebrow: 'Section 8 · Work and Energy',
-    intro: 'Energy describes the ability to produce change. Work transfers energy through a force acting through displacement.',
-    sections: [
-      { title: 'Work', text: 'Work is force times displacement in the force direction: W = Fd cos θ.' },
-      { title: 'Kinetic energy', text: 'Kinetic energy is energy due to motion: KE = ½mv².' },
-      { title: 'Work-energy theorem', text: 'Net work equals the change in kinetic energy: W_net = ΔKE.' },
-      { title: 'Sign of work', text: 'Positive work transfers energy into the system; negative work removes energy.' }
-    ],
-    example: { given: 'A 2 kg object speeds from 3 m/s to 5 m/s.', calculation: 'ΔKE = ½(2)(25 − 9)', answer: '16 J', interpretation: 'Net work adds 16 J of kinetic energy to the object.' },
-    warning: 'Check the angle between force and displacement and include the correct energy unit.',
-    flashcards: [
-      { front: 'What is the kinetic-energy equation?', options: ['½mv²', 'mgh', 'Fd'], answer: 0 },
-      { front: 'The work-energy theorem relates net work to:', options: ['Change in momentum', 'Change in kinetic energy', 'Mass'], answer: 1 },
-      { front: 'Work formula is:', options: ['Fd cos θ', 'ma/t', 'mv²/r'], answer: 0 }
-    ],
-    test: [
-      { question: 'The SI unit of work is:', options: ['Newton', 'Joule', 'Watt'], answer: 1 },
-      { question: 'Which equation is kinetic energy?', options: ['½mv²', 'mgh', 'Fd cos θ'], answer: 0 },
-      { question: 'Net work equals:', options: ['ΔKE', 'Δp', 'Δt'], answer: 0 }
-    ]
-  },
-  l9: {
-    title: 'Stored and Mechanical Energy', eyebrow: 'Section 9 · Energy Conservation',
-    intro: 'Potential energy is stored energy associated with position or configuration. Mechanical energy conservation applies when nonconservative work is zero.',
-    sections: [
-      { title: 'Gravitational potential energy', text: 'Near Earth, gravitational potential energy is PE = mgh.' },
-      { title: 'Mechanical energy', text: 'Mechanical energy is the sum of kinetic and potential energy.' },
-      { title: 'Conservation', text: 'When only conservative forces act, ME_initial = ME_final.' },
-      { title: 'Power', text: 'Power is work or energy transfer per time: P = W/t.' }
-    ],
-    example: { given: 'A 2 kg object falls 5 m, starting from rest.', calculation: 'mgh = ½mv²; v = √(2gh)', answer: 'About 9.9 m/s', interpretation: 'Without resistance, gravitational potential energy becomes kinetic energy.' },
-    warning: 'Choose a reference level consistently and account for friction as nonconservative work.',
-    flashcards: [
-      { front: 'Gravitational potential energy is:', options: ['mgh', '½mv²', 'Fd cos θ'], answer: 0 },
-      { front: 'Mechanical energy is:', options: ['KE + PE', 'KE − PE', 'Force × time'], answer: 0 },
-      { front: 'Power equals:', options: ['Energy × time', 'Energy ÷ time', 'Force ÷ distance'], answer: 1 }
-    ],
-    test: [
-      { question: 'Which equation gives gravitational potential energy?', options: ['mgh', '½mv²', 'mv'], answer: 0 },
-      { question: 'The SI unit of power is:', options: ['Joule', 'Watt', 'Newton'], answer: 1 },
-      { question: 'Mechanical energy includes:', options: ['Only heat', 'Kinetic and potential energy', 'Only momentum'], answer: 1 }
-    ]
-  },
-  l10: {
-    title: 'Momentum and Changing Motion', eyebrow: 'Section 10 · Linear Momentum',
-    intro: 'Momentum describes motion for an object or system and connects force to the change in motion.',
-    sections: [
-      { title: 'Momentum', text: 'Linear momentum is p = mv and is a vector quantity.' },
-      { title: 'Impulse', text: 'Impulse is J = FΔt and equals the change in momentum.' },
-      { title: 'Impulse-momentum theorem', text: 'J = Δp = p_f − p_i.' },
-      { title: 'Average force', text: 'Increasing impact time decreases average force for the same momentum change.' }
-    ],
-    example: { given: 'A 0.5 kg ball changes velocity from 4 m/s to −2 m/s.', calculation: 'Δp = 0.5(−2 − 4)', answer: '−3 kg·m/s', interpretation: 'The negative result means momentum changed in the negative direction.' },
-    warning: 'Momentum and impulse require direction, not just magnitude.',
-    flashcards: [
-      { front: 'Momentum formula:', options: ['p = mv', 'p = ma', 'p = Ft²'], answer: 0 },
-      { front: 'Impulse equals:', options: ['Δp', 'ΔKE', 'Δx'], answer: 0 },
-      { front: 'A longer impact time:', options: ['Increases average force', 'Reduces average force', 'Does not affect force'], answer: 1 }
-    ],
-    test: [
-      { question: 'Momentum unit is:', options: ['kg·m/s', 'J', 'm/s²'], answer: 0 },
-      { question: 'Impulse equals:', options: ['FΔt', 'ma', 'mg'], answer: 0 },
-      { question: 'Momentum is a:', options: ['Scalar', 'Vector', 'Unitless quantity'], answer: 1 }
-    ]
-  },
-  l11: {
-    title: 'Momentum Before and After', eyebrow: 'Section 11 · Collisions',
-    intro: 'Total momentum is conserved during collisions when the external impulse on the system is negligible.',
-    sections: [
-      { title: 'System choice', text: 'Choose objects together as a system before applying momentum conservation.' },
-      { title: 'External forces', text: 'Momentum conservation requires negligible net external impulse during the collision.' },
-      { title: 'Elastic collisions', text: 'Both momentum and kinetic energy are conserved in an ideal elastic collision.' },
-      { title: 'Inelastic collisions', text: 'Momentum is conserved, but kinetic energy is not. In a perfectly inelastic collision, objects stick together.' }
-    ],
-    example: { given: 'A 2 kg object moving at 3 m/s sticks to a 1 kg stationary object.', calculation: '(2)(3) = (2 + 1)v', answer: '2 m/s', interpretation: 'After the collision, both objects move together at 2 m/s.' },
-    warning: 'Conserve momentum components separately in two dimensions.',
-    flashcards: [
-      { front: 'Momentum conservation applies when:', options: ['Net external impulse is negligible', 'There is always gravity', 'Kinetic energy stays constant'], answer: 0 },
-      { front: 'In a perfectly inelastic collision, objects:', options: ['Stick together', 'Bounce elastically', 'Lose all momentum'], answer: 0 },
-      { front: 'Elastic collisions conserve:', options: ['Momentum only', 'Momentum and kinetic energy', 'Neither'], answer: 1 }
-    ],
-    test: [
-      { question: 'Perfectly inelastic objects:', options: ['Stick together', 'Do not interact', 'Always reverse direction'], answer: 0 },
-      { question: 'Momentum is conserved in:', options: ['Only elastic collisions', 'Isolated collisions', 'No collisions'], answer: 1 },
-      { question: 'Elastic collisions conserve kinetic energy and:', options: ['Momentum', 'Force', 'Acceleration'], answer: 0 }
-    ]
-  },
-  l12: {
-    title: 'Spinning: Kinematics', eyebrow: 'Section 12 · Angular Kinematics',
-    intro: 'Rotational motion uses angular position, velocity, and acceleration instead of linear position and velocity.',
-    sections: [
-      { title: 'Angular quantities', text: 'Angular position uses radians, angular velocity uses rad/s, and angular acceleration uses rad/s².' },
-      { title: 'Constant angular acceleration', text: 'The rotational kinematic equations parallel the linear equations.' },
-      { title: 'Linear-angular links', text: 'v = rω and a_t = rα for points on a rigid rotating object.' },
-      { title: 'Radians', text: 'Use radians in rotational formulas that connect linear and angular quantities.' }
-    ],
-    example: { given: 'A wheel with radius 0.5 m rotates at ω = 4 rad/s.', calculation: 'v = rω = (0.5)(4)', answer: '2 m/s', interpretation: 'A point on the rim moves at 2 m/s tangentially.' },
-    warning: 'Use radians and keep angular acceleration, tangential acceleration, and centripetal acceleration separate.',
-    flashcards: [
-      { front: 'Angular velocity unit:', options: ['rad/s', 'm/s', 'rad/s³'], answer: 0 },
-      { front: 'Tangential speed equation:', options: ['v = rω', 'v = r/ω', 'v = ω/r'], answer: 0 },
-      { front: 'Angular position unit:', options: ['Meter', 'Radian', 'Second'], answer: 1 }
-    ],
-    test: [
-      { question: 'Angular velocity unit is:', options: ['rad/s', 'm/s', 'kg'], answer: 0 },
-      { question: 'For rim speed, use:', options: ['v = rω', 'v = r/ω', 'v = ω²r'], answer: 0 },
-      { question: 'Rotational equations normally use:', options: ['Degrees', 'Radians', 'Revolutions only'], answer: 1 }
-    ]
-  },
-  l13: {
-    title: 'Torque and Rotation', eyebrow: 'Section 13 · Torque and Inertia',
-    intro: 'Rotational dynamics explains how torque creates angular acceleration in relation to moment of inertia.',
-    sections: [
-      { title: 'Torque', text: 'Torque is τ = rF sin θ and measures a force’s ability to cause rotation.' },
-      { title: 'Moment of inertia', text: 'Moment of inertia I measures resistance to angular acceleration.' },
-      { title: 'Rotational Newton’s second law', text: 'Στ = Iα.' },
-      { title: 'Angular momentum', text: 'Angular momentum is L = Iω and is conserved when net external torque is zero.' }
-    ],
-    example: { given: 'A 0.2 m wrench receives a 30 N perpendicular force.', calculation: 'τ = rF = (0.2)(30)', answer: '6 N·m', interpretation: 'The wrench experiences a 6 N·m torque.' },
-    warning: 'Choose positive rotation consistently and include torque direction.',
-    flashcards: [
-      { front: 'Torque equation:', options: ['τ = rF sin θ', 'τ = mv', 'τ = mg/h'], answer: 0 },
-      { front: 'Rotational Newton’s second law:', options: ['Στ = Iα', 'ΣF = ma', 'F = Iω'], answer: 0 },
-      { front: 'Angular momentum is:', options: ['Iω', 'mv', 'rF'], answer: 0 }
-    ],
-    test: [
-      { question: 'Torque unit is:', options: ['N·m', 'J/s', 'kg·m/s'], answer: 0 },
-      { question: 'Rotational Newton’s law is:', options: ['Στ = Iα', 'ΣF = ma', 'τ = Iω'], answer: 0 },
-      { question: 'Angular momentum is conserved with:', options: ['Net external torque zero', 'Net external force zero', 'Constant mass'], answer: 0 }
-    ]
-  },
-  l14: {
-    title: 'Balance and Equilibrium', eyebrow: 'Section 14 · Balance',
-    intro: 'A system in static equilibrium has no linear acceleration and no angular acceleration.',
-    sections: [
-      { title: 'Force balance', text: 'Sum of forces in every direction is zero: ΣF_x = 0 and ΣF_y = 0.' },
-      { title: 'Torque balance', text: 'Sum of torques about any pivot is zero: Στ = 0.' },
-      { title: 'Choosing a pivot', text: 'Choose a pivot that removes unknown forces from the torque equation.' },
-      { title: 'Beam and support problems', text: 'Draw every force and use distances perpendicular to each force.' }
-    ],
-    example: { given: 'A 20 N force acts 2 m from a pivot, clockwise.', calculation: 'Unknown counterclockwise torque = 20(2)', answer: '40 N·m', interpretation: 'A 40 N·m counterclockwise torque balances the beam.' },
-    warning: 'Do not confuse force balance with torque balance; both conditions are required.',
-    flashcards: [
-      { front: 'Static equilibrium requires net force:', options: ['Zero', 'Maximum', 'Constantly changing'], answer: 0 },
-      { front: 'Static equilibrium also requires net torque:', options: ['Zero', 'Positive', 'Infinite'], answer: 0 },
-      { front: 'A pivot choice can:', options: ['Remove unknown forces from torque', 'Change force values', 'Remove gravity'], answer: 0 }
-    ],
-    test: [
-      { question: 'For static equilibrium, ΣF equals:', options: ['Zero', 'Mass', 'Acceleration'], answer: 0 },
-      { question: 'For static equilibrium, Στ equals:', options: ['Zero', 'Inertia', 'Momentum'], answer: 0 },
-      { question: 'Which is a useful torque pivot?', options: ['A point containing an unknown force', 'Always the center', 'Always the edge'], answer: 0 }
-    ]
-  },
-  l15: {
-    title: 'Gravity and Orbits', eyebrow: 'Section 15 · Gravitation',
-    intro: 'Newton’s law of gravity describes the attractive force between masses and explains weight and orbital motion.',
-    sections: [
-      { title: 'Newton’s law of gravitation', text: 'F = Gm₁m₂/r², where r is the center-to-center distance.' },
-      { title: 'Inverse-square relationship', text: 'Doubling distance reduces gravitational force to one-fourth.' },
-      { title: 'Weight', text: 'Near Earth, weight is W = mg and is directed toward Earth’s center.' },
-      { title: 'Orbital motion', text: 'For a circular orbit, gravity supplies the centripetal force.' }
-    ],
-    example: { given: 'A 5 kg object is 2 m from a 10 kg object.', calculation: 'F = G(5)(10)/2² using G = 6.67×10⁻¹¹', answer: '8.34×10⁻¹⁰ N', interpretation: 'The masses attract each other with equal and opposite force.' },
-    warning: 'Use center-to-center distance and include the inverse-square effect.',
-    flashcards: [
-      { front: 'Gravitational-force equation:', options: ['Gm₁m₂/r²', 'mgh', 'mv/r'], answer: 0 },
-      { front: 'Doubling separation reduces force by:', options: ['2', '4', 'It stays equal'], answer: 1 },
-      { front: 'In a circular orbit, gravity supplies:', options: ['Centripetal force', 'Normal force', 'No force'], answer: 0 }
-    ],
-    test: [
-      { question: 'Doubling distance changes gravity by:', options: ['One-half', 'One-fourth', 'Double'], answer: 1 },
-      { question: 'Gravitational force direction is:', options: ['Attractive', 'Repulsive', 'Tangential'], answer: 0 },
-      { question: 'Orbital gravity can act as:', options: ['Centripetal force', 'Normal force', 'Kinetic friction'], answer: 0 }
-    ]
-  }
+  l2: { title:'Moving in a Straight Line', eyebrow:'Section 2 · Kinematics', intro:'Motion in one dimension describes how position changes along a straight line.', sections:[['Position and displacement','Displacement is the change in position: Δx = x − x₀.'],['Velocity','Velocity describes how position changes with time and includes direction.'],['Acceleration','Acceleration describes how velocity changes with time.'],['Constant acceleration','Use constant-acceleration equations only when acceleration stays constant.']], example:{given:'A bicycle starts at rest and accelerates at 2 m/s² for 6 s.',calculation:'v = v₀ + at = 0 + (2)(6)',answer:'12 m/s',interpretation:'The bicycle moves at 12 m/s in the positive direction.'}, warning:'Include direction and the correct unit for position, velocity, or acceleration.', flashcards:[['What is displacement?',['Total path length','Change in position','Elapsed time'],1],['Which quantity includes direction?',['Distance','Speed','Velocity'],2],['What does acceleration measure?',['Change in velocity','Change in position only','Change in mass'],0]], test:[['A cart changes velocity from 2 to 8 m/s in 3 s. Acceleration is:',['2 m/s²','6 m/s²','10 m/s²'],0],['Which quantity is displacement?',['Δx','Speed','Time'],0],['Constant acceleration means velocity changes by:',['The same amount each second','No amount','An increasing amount'],0]] },
+  l3: { title:'Vectors and 2D Motion', eyebrow:'Section 3 · Vector Analysis', intro:'Vectors have magnitude and direction and can be resolved into components.', sections:[['Magnitude and direction','Magnitude is size; direction identifies where the vector points.'],['Components','Use F cos θ for x and F sin θ for y.'],['Adding vectors','Add components along the same axis, then combine the result.'],['Two-dimensional motion','Horizontal and vertical motion can be analyzed separately.']], example:{given:'A displacement has 3 m east and 4 m north components.',calculation:'R = √(3² + 4²)',answer:'5 m',interpretation:'The resultant displacement is 5 m northeast.'}, warning:'Resolve vector directions into components before adding.', flashcards:[['A vector has:',['Magnitude and direction','Mass and volume','Speed and time'],0],['The x-component is:',['F cos θ','F sin θ','F tan θ'],0],['Vector components are added:',['By matching axes','By magnitude only','All at once'],0]], test:[['A 3 m and 4 m perpendicular sum has magnitude:',['5 m','7 m','12 m'],0],['The y-component is:',['F cos θ','F sin θ','F/t'],1],['Which is a scalar?',['Velocity','Force','Mass'],2]] },
+  l4: { title:'Newton’s Motion Laws', eyebrow:'Section 4 · Newtonian Mechanics', intro:'Newton’s laws connect forces, mass, and acceleration.', sections:[['First law','An object maintains constant velocity unless a net force acts.'],['Second law','Net force equals mass times acceleration: ΣF = ma.'],['Third law','Every force has an equal and opposite interaction force.'],['Free-body diagrams','Draw every force on one object and sum forces by axis.']], example:{given:'A 4 kg object has a 12 N net force.',calculation:'a = ΣF/m = 12/4',answer:'3 m/s²',interpretation:'The object accelerates in the net-force direction.'}, warning:'Sum forces on only one chosen object.', flashcards:[['Newton’s second law:',['ΣF = ma','F = mv','W = mg'],0],['Zero net force means:',['Constant velocity','Always zero velocity','Always acceleration'],0],['Third-law pairs act on:',['Different objects','The same object','Only the heavier object'],0]], test:[['Newton’s second law is:',['ΣF = ma','p = mv','W = Fd'],0],['Zero net force gives:',['Constant velocity','Increasing velocity','Negative acceleration'],0],['Third-law pairs are:',['Equal and opposite','Unequal','Parallel with no direction'],0]] },
+  l5: { title:'Forces in Action', eyebrow:'Section 5 · Forces', intro:'Different forces combine to determine net force and motion.', sections:[['Normal force','Normal force is perpendicular to a surface.'],['Friction','Friction opposes relative motion or impending motion.'],['Tension','Tension pulls along ropes or cables.'],['Gravity','Weight near Earth is W = mg.']], example:{given:'A 5 kg object has 15 N net force.',calculation:'a = ΣF/m = 15/5',answer:'3 m/s²',interpretation:'The object accelerates at 3 m/s² in the net-force direction.'}, warning:'Check force directions and units before summing.', flashcards:[['Normal force acts:',['Perpendicular to a surface','Always downward','Along motion only'],0],['Kinetic friction opposes:',['Motion','Mass','Time'],0],['Weight is:',['mg','mv','ma/t'],0]], test:[['A 5 kg object has 15 N net force. Acceleration is:',['3 m/s²','75 m/s²','10 m/s²'],0],['Normal force is perpendicular to:',['A surface','Gravity only','Time'],0],['Weight formula is:',['mg','mv','F/t'],0]] },
+  l6: { title:'Solving with Newton’s Laws', eyebrow:'Section 6 · Force Applications', intro:'Free-body diagrams and chosen axes turn force problems into equations.', sections:[['Choose the object','Identify one object and draw all forces on it.'],['Choose axes','Align axes to the motion or incline.'],['Resolve forces','Break angled forces into components.'],['Apply ΣF = ma','Write equations for each axis and solve.']], example:{given:'A 10 kg block has 40 N forward and 10 N friction forces.',calculation:'a = (40 − 10)/10',answer:'3 m/s²',interpretation:'The block accelerates forward at 3 m/s².'}, warning:'Use consistent signs and include only forces acting on the chosen object.', flashcards:[['The first force step is:',['Draw a free-body diagram','Add numbers randomly','Choose the answer'],0],['On an incline, axes should:',['Follow the incline','Always be horizontal','Ignore gravity'],0],['For each axis apply:',['ΣF = ma','F = mg only','p = mv'],0]], test:[['A 10 kg block has 30 N net force. Acceleration is:',['3 m/s²','300 m/s²','0.33 m/s²'],0],['A free-body diagram shows:',['Forces on one object','Only motion','Only mass'],0],['Connected objects usually share:',['Acceleration magnitude','Different accelerations','No forces'],0]] },
+  l7: { title:'Motion Around a Circle', eyebrow:'Section 7 · Circular Motion', intro:'Circular motion has inward acceleration that changes velocity direction.', sections:[['Period','Period is time for one revolution.'],['Tangential speed','v = 2πr/T.'],['Centripetal acceleration','a_c = v²/r toward the center.'],['Centripetal force','F_c = mv²/r toward the center.']], example:{given:'A 2 kg object moves at 4 m/s around a 2 m radius.',calculation:'F_c = mv²/r = (2)(16)/2',answer:'16 N',interpretation:'The inward net force is 16 N.'}, warning:'Centripetal force is a net-force requirement, not an extra force.', flashcards:[['Centripetal acceleration points:',['Inward','Outward','Tangentially'],0],['a_c formula:',['v²/r','mv','2πr'],0],['Tangential speed formula:',['2πr/T','rT','2πT/r'],0]], test:[['At r = 2 m and v = 4 m/s, a_c is:',['8 m/s²','2 m/s²','16 m/s²'],0],['Centripetal force points:',['Inward','Outward','Downward always'],0],['Period is:',['Time for one revolution','Revolutions','Radius'],0]] },
+  l8: { title:'Work and Energy Basics', eyebrow:'Section 8 · Work and Energy', intro:'Work transfers energy through force acting through displacement.', sections:[['Work','W = Fd cos θ.'],['Kinetic energy','KE = ½mv².'],['Work-energy theorem','Net work equals change in kinetic energy.'],['Sign of work','Positive work adds energy; negative work removes it.']], example:{given:'A 2 kg object speeds from 3 to 5 m/s.',calculation:'ΔKE = ½(2)(25 − 9)',answer:'16 J',interpretation:'Net work adds 16 J of kinetic energy.'}, warning:'Check force direction, displacement, and energy units.', flashcards:[['Kinetic energy formula:',['½mv²','mgh','Fd'],0],['Net work equals:',['ΔKE','Δp','Δt'],0],['Work formula:',['Fd cos θ','ma/t','mv²/r'],0]], test:[['SI unit of work:',['Joule','Newton','Watt'],0],['Kinetic energy is:',['½mv²','mgh','Fd cos θ'],0],['Net work equals:',['ΔKE','Δp','Δt'],0]] },
+  l9: { title:'Stored and Mechanical Energy', eyebrow:'Section 9 · Energy Conservation', intro:'Potential energy is stored by position or configuration.', sections:[['Gravitational potential energy','PE = mgh near Earth.'],['Mechanical energy','ME = KE + PE.'],['Conservation','ME is conserved when nonconservative work is zero.'],['Power','Power is energy transfer per time: P = W/t.']], example:{given:'A 2 kg object falls 5 m from rest.',calculation:'mgh = ½mv²; v = √(2gh)',answer:'About 9.9 m/s',interpretation:'Potential energy becomes kinetic energy.'}, warning:'Choose a reference level and account for friction as nonconservative work.', flashcards:[['Gravitational PE:',['mgh','½mv²','Fd cos θ'],0],['Mechanical energy:',['KE + PE','KE − PE','Force × time'],0],['Power formula:',['W/t','Wt','F/d'],0]], test:[['Gravitational PE formula:',['mgh','½mv²','mv'],0],['SI unit of power:',['Watt','Joule','Newton'],1],['Mechanical energy is:',['KE + PE','Only heat','Only momentum'],0]] },
+  l10: { title:'Momentum and Changing Motion', eyebrow:'Section 10 · Linear Momentum', intro:'Momentum connects mass and velocity; impulse changes momentum.', sections:[['Momentum','p = mv.'],['Impulse','J = FΔt.'],['Impulse-momentum theorem','J = Δp.'],['Average force','Longer impact time reduces average force for the same Δp.']], example:{given:'A 0.5 kg ball changes velocity from 4 to −2 m/s.',calculation:'Δp = 0.5(−2 − 4)',answer:'−3 kg·m/s',interpretation:'Momentum changes in the negative direction.'}, warning:'Momentum and impulse are vectors and need direction.', flashcards:[['Momentum formula:',['p = mv','p = ma','p = Ft²'],0],['Impulse equals:',['Δp','ΔKE','Δx'],0],['Longer impact time:',['Reduces average force','Increases force','No effect'],0]], test:[['Momentum unit:',['kg·m/s','J','m/s²'],0],['Impulse equals:',['FΔt','ma','mg'],0],['Momentum is:',['A vector','A scalar','Unitless'],0]] },
+  l11: { title:'Momentum Before and After', eyebrow:'Section 11 · Collisions', intro:'Isolated collisions conserve total momentum.', sections:[['Choose a system','Include the interacting objects.'],['Conservation','External impulse must be negligible.'],['Elastic collision','Momentum and kinetic energy are conserved.'],['Inelastic collision','Momentum is conserved; kinetic energy is not.']], example:{given:'A 2 kg object moving at 3 m/s sticks to 1 kg at rest.',calculation:'(2)(3) = (2 + 1)v',answer:'2 m/s',interpretation:'Both objects move together at 2 m/s.'}, warning:'Conserve momentum components separately in 2D.', flashcards:[['Perfectly inelastic objects:',['Stick together','Bounce elastically','Lose momentum'],0],['Elastic collisions conserve:',['Momentum and KE','Force','Acceleration'],0],['Momentum is conserved with:',['Negligible external impulse','Always KE','No mass'],0]], test:[['Perfectly inelastic objects:',['Stick together','Separate','Reverse'],0],['Momentum is conserved in:',['Isolated collisions','No collisions','Only gravity'],0],['Elastic collisions conserve:',['Momentum and KE','Only force','Only time'],0]] },
+  l12: { title:'Spinning: Kinematics', eyebrow:'Section 12 · Angular Kinematics', intro:'Rotation uses angular position, velocity, and acceleration in radians.', sections:[['Angular position','Measured in radians.'],['Angular velocity','Measured in rad/s.'],['Angular acceleration','Measured in rad/s².'],['Linear links','v = rω and a_t = rα.']], example:{given:'A wheel radius 0.5 m rotates at 4 rad/s.',calculation:'v = rω = (0.5)(4)',answer:'2 m/s',interpretation:'A rim point moves tangentially at 2 m/s.'}, warning:'Use radians for angular formulas.', flashcards:[['Angular velocity unit:',['rad/s','m/s','rad/s³'],0],['Tangential speed:',['rω','r/ω','ω/r'],0],['Angular position unit:',['Radian','Meter','Second'],0]], test:[['Angular velocity unit:',['rad/s','m/s','kg'],0],['Rim speed formula:',['v = rω','v = r/ω','v = ω²r'],0],['Rotational formulas use:',['Radians','Degrees','Revolutions only'],0]] },
+  l13: { title:'Torque and Rotation', eyebrow:'Section 13 · Torque and Inertia', intro:'Torque creates angular acceleration in relation to moment of inertia.', sections:[['Torque','τ = rF sin θ.'],['Moment of inertia','I measures resistance to angular acceleration.'],['Rotational law','Στ = Iα.'],['Angular momentum','L = Iω.']], example:{given:'A 0.2 m wrench receives 30 N perpendicular.',calculation:'τ = rF = (0.2)(30)',answer:'6 N·m',interpretation:'The wrench experiences 6 N·m torque.'}, warning:'Choose a positive rotational direction consistently.', flashcards:[['Torque formula:',['rF sin θ','mv','mg/h'],0],['Rotational law:',['Στ = Iα','ΣF = ma','F = Iω'],0],['Angular momentum:',['Iω','mv','rF'],0]], test:[['Torque unit:',['N·m','J/s','kg·m/s'],0],['Rotational law:',['Στ = Iα','ΣF = ma','τ = Iω'],0],['Angular momentum conserved when:',['Net external torque is zero','Mass is zero','No force exists'],0]] },
+  l14: { title:'Balance and Equilibrium', eyebrow:'Section 14 · Static Equilibrium', intro:'Static equilibrium requires zero net force and zero net torque.', sections:[['Force balance','ΣF_x = 0 and ΣF_y = 0.'],['Torque balance','Στ = 0 about any pivot.'],['Choose a pivot','Choose a point that simplifies the torque equation.'],['Beam problems','Include force, distance, and perpendicular angle.']], example:{given:'A 20 N force acts 2 m clockwise from a pivot.',calculation:'Required torque = 20(2)',answer:'40 N·m',interpretation:'A 40 N·m counterclockwise torque balances it.'}, warning:'Check both force and torque conditions.', flashcards:[['Static equilibrium requires net force:',['Zero','Maximum','Changing'],0],['Static equilibrium requires net torque:',['Zero','Positive','Infinite'],0],['A pivot can:',['Remove unknown forces from torque','Change forces','Remove gravity'],0]], test:[['Static equilibrium ΣF equals:',['Zero','Mass','Acceleration'],0],['Static equilibrium Στ equals:',['Zero','Inertia','Momentum'],0],['Useful torque pivot:',['A point simplifying unknown forces','Always the edge','Always random'],0]] },
+  l15: { title:'Gravity and Orbits', eyebrow:'Section 15 · Gravitation', intro:'Gravity attracts masses and can supply centripetal force in orbit.', sections:[['Universal gravity','F = Gm₁m₂/r².'],['Inverse square','Doubling distance makes force one-fourth.'],['Weight','Near Earth, W = mg.'],['Orbit','Gravity supplies the inward force for circular orbit.']], example:{given:'A 5 kg and 10 kg object are 2 m apart.',calculation:'F = G(5)(10)/2²',answer:'8.34×10⁻¹⁰ N',interpretation:'The equal forces attract the objects toward each other.'}, warning:'Use center-to-center distance and the inverse-square relationship.', flashcards:[['Gravity formula:',['Gm₁m₂/r²','mgh','mv/r'],0],['Doubling distance:',['Reduces force to one-fourth','Doubles force','No effect'],0],['Gravity in orbit supplies:',['Centripetal force','Normal force','Kinetic friction'],0]], test:[['Doubling separation changes gravity to:',['One-fourth','One-half','Double'],0],['Gravity direction:',['Attractive','Repulsive','Tangential'],0],['In orbit gravity can be:',['Centripetal force','Normal force','Kinetic friction'],0]] }
 };
 
 const topicContent = {
@@ -611,46 +319,21 @@ function renderTopic(topicKey) {
 }
 
 let currentFlashcard = 0;
-let flashcardChecked = false;
 
 function getActiveStudyData() {
   if (activeLesson === 'l1') return { flashcards: l1Flashcards, test: l1Test };
   const lesson = lessonContent[activeLesson];
-  const extraFlashcards = lesson.sections.slice(-2).map((section, index) => {
-    const distractors = lesson.sections
-      .filter(item => item.title !== section.title)
-      .slice(index, index + 2)
-      .map(item => item.title);
-    return {
-      front: `Which topic belongs in ${lesson.title}?`,
-      options: [section.title, ...distractors].slice(0, 3),
-      answer: 0
-    };
-  });
-  const sectionNames = lesson.sections.map(section => section.title);
-  const extraTests = [
-    {
-      question: `Which topic is part of ${lesson.title}?`,
-      options: [sectionNames[0], sectionNames[3] || sectionNames[1], 'Unrelated topic'],
-      answer: 0
-    },
-    {
-      question: 'What should be checked before finishing a worked example?',
-      options: ['Units and direction', 'The page color', 'Only the diagram'],
-      answer: 0
-    }
-  ];
   return {
-    flashcards: [...lesson.flashcards, ...extraFlashcards],
-    test: [...lesson.test, ...extraTests]
+    flashcards: lesson.flashcards.map(card => ({ front: card[0], options: card[1], answer: card[2] })),
+    test: lesson.test.map(item => ({ question: item[0], options: item[1], answer: item[2] }))
   };
 }
 
 function renderStudyTool(mode) {
   const tool = document.querySelector('#studyTool');
   if (!tool) return;
-  const studyData = getActiveStudyData();
 
+  const studyData = getActiveStudyData();
   if (mode === 'flashcards') {
     const card = studyData.flashcards[currentFlashcard % studyData.flashcards.length];
     tool.innerHTML = `
@@ -731,15 +414,9 @@ chatMain.addEventListener('click', event => {
       const selected = document.querySelector(`input[name="l1-q${questionIndex}"]:checked`);
       const fieldset = document.querySelectorAll('.test-study fieldset')[questionIndex];
       fieldset.classList.remove('correct-answer', 'wrong-answer');
-      if (!selected) {
-        unanswered += 1;
-        fieldset.classList.add('wrong-answer');
-      } else if (Number(selected.value) === item.answer) {
-        score += 1;
-        fieldset.classList.add('correct-answer');
-      } else {
-        fieldset.classList.add('wrong-answer');
-      }
+      if (!selected) { unanswered += 1; fieldset.classList.add('wrong-answer'); }
+      else if (Number(selected.value) === item.answer) { score += 1; fieldset.classList.add('correct-answer'); }
+      else fieldset.classList.add('wrong-answer');
     });
     const percent = Math.round((score / studyData.test.length) * 100);
     const result = document.querySelector('#testResult');
@@ -762,33 +439,22 @@ document.querySelectorAll('.lesson-nav-item').forEach(button => {
     document.querySelectorAll('.lesson-nav-item').forEach(item => item.classList.remove('active'));
     button.classList.add('active');
 
-    activeLesson = button.dataset.lesson;
-    currentFlashcard = 0;
-
     if (button.dataset.lesson === 'l1') {
+      activeLesson = 'l1';
+      currentFlashcard = 0;
       showChatPage();
       welcomePanel.innerHTML = originalWelcomeHtml;
-      welcomePanel.classList.add('lesson-page');
       chatTitle.textContent = '1 — Basic Quantities and SI Units';
       rebindL1StudyTools();
       return;
     }
 
     const sectionTitles = {
-      l2: '2 — Moving in a Straight Line',
-      l3: '3 — Vectors and 2D Motion',
-      l4: '4 — Newton’s Motion Laws',
-      l5: '5 — Forces in Action',
-      l6: '6 — Solving with Newton’s Laws',
-      l7: '7 — Motion Around a Circle',
-      l8: '8 — Work and Energy Basics',
-      l9: '9 — Stored and Mechanical Energy',
-      l10: '10 — Momentum and Changing Motion',
-      l11: '11 — Momentum Before and After',
-      l12: '12 — Spinning: Kinematics',
-      l13: '13 — Torque and Rotation',
-      l14: '14 — Balance and Equilibrium',
-      l15: '15 — Gravity and Orbits'
+      l2:'2 — Moving in a Straight Line', l3:'3 — Vectors and 2D Motion', l4:'4 — Newton’s Motion Laws',
+      l5:'5 — Forces in Action', l6:'6 — Solving with Newton’s Laws', l7:'7 — Motion Around a Circle',
+      l8:'8 — Work and Energy Basics', l9:'9 — Stored and Mechanical Energy', l10:'10 — Momentum and Changing Motion',
+      l11:'11 — Momentum Before and After', l12:'12 — Spinning: Kinematics', l13:'13 — Torque and Rotation',
+      l14:'14 — Balance and Equilibrium', l15:'15 — Gravity and Orbits'
     };
 
     showingAbout = false;
@@ -798,9 +464,10 @@ document.querySelectorAll('.lesson-nav-item').forEach(button => {
     chatMain.querySelector('.chat-header').hidden = false;
     aboutView.hidden = true;
     welcomePanel.hidden = false;
-    welcomePanel.classList.add('lesson-page');
     chatTitle.textContent = sectionTitles[button.dataset.lesson];
 
+    activeLesson = button.dataset.lesson;
+    currentFlashcard = 0;
     const lesson = lessonContent[button.dataset.lesson];
     welcomePanel.innerHTML = `
       <div class="lesson-heading">
@@ -810,22 +477,11 @@ document.querySelectorAll('.lesson-nav-item').forEach(button => {
       </div>
       ${lesson.sections.map((section, index) => `
         <section class="lesson-section">
-          <h3>${index + 1}. ${escapeHtml(section.title)}</h3>
-          <p>${escapeHtml(section.text)}</p>
+          <h3>${index + 1}. ${escapeHtml(section[0])}</h3>
+          <p>${escapeHtml(section[1])}</p>
         </section>`).join('')}
-      <section class="lesson-section key-points-section">
-        <h3>5. Key points to remember</h3>
-        <div class="key-points-grid">
-          ${lesson.sections.slice(0, 3).map((section, index) => `
-            <article>
-              <span>${index + 1}</span>
-              <strong>${escapeHtml(section.title)}</strong>
-              <p>${escapeHtml(section.text)}</p>
-            </article>`).join('')}
-        </div>
-      </section>
       <section class="lesson-section">
-        <h3>6. Worked example</h3>
+        <h3>5. Worked example</h3>
         <div class="worked-example">
           <div class="worked-row"><span>Given</span><strong>${escapeHtml(lesson.example.given)}</strong></div>
           <div class="worked-row"><span>Calculation</span><strong>${escapeHtml(lesson.example.calculation)}</strong></div>
@@ -834,7 +490,7 @@ document.querySelectorAll('.lesson-nav-item').forEach(button => {
         </div>
       </section>
       <section class="lesson-section warning-section">
-        <h3>7. Always check units and directions</h3>
+        <h3>6. Always check units and directions</h3>
         <p>${escapeHtml(lesson.warning)}</p>
       </section>
       <div class="lesson-actions">
