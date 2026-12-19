@@ -1,4 +1,4 @@
-# Studyz
+# Phy Studez
 
 A Physics 1 study-chat app built with plain HTML, CSS, JavaScript, Node.js, and Express.
 
@@ -20,7 +20,7 @@ A Physics 1 study-chat app built with plain HTML, CSS, JavaScript, Node.js, and 
 
 ## Project intent
 
-Physics 1 Studyz helps students turn introductory mechanics topics into active-recall chats. Users can request kinematics, forces, energy, momentum, rotation, and problem-solving guides, then save and reopen each study session.
+Phy Studez helps students turn introductory mechanics topics into active-recall chats. Users can request kinematics, forces, energy, momentum, rotation, and problem-solving guides, then save and reopen each study session.
 
 ## Live website
 
