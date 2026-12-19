@@ -18,6 +18,10 @@ A responsive flashcard study app built with plain HTML, CSS, JavaScript, Node.js
 3. Run `npm start`.
 4. Open `http://localhost:3000`.
 
+## Project intent
+
+Studyz exists to help students turn study material into active-recall practice. Users create question-and-answer cards, search and filter their library, reveal answers during study sessions, mark cards as mastered, and track review totals and study streaks.
+
 ## Live website
 
 https://studyz-omega.vercel.app

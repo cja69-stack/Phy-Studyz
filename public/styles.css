@@ -40,11 +40,22 @@ h1 { margin:0; font-size:clamp(28px,4vw,42px); }
 .answer-area { margin-top:20px; min-height:80px; color:var(--muted); } .study-actions { display:flex; gap:10px; margin-top:22px; }
 .danger-button { border:1px solid var(--danger); color:var(--danger); }
 .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:28px; }
+.about-lead { max-width:680px; margin:18px 0 30px; color:var(--muted); font-size:20px; line-height:1.55; }
+.about-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.about-block { min-height:220px; border-top:1px solid var(--line); padding:18px 18px 18px 0; }
+.about-number { color:var(--green); font-size:12px; font-weight:800; }
+.about-block h2 { margin:28px 0 10px; font-size:20px; }
+.about-block p { margin:0; color:var(--muted); line-height:1.65; }
+.workflow { margin-top:26px; padding-top:26px; border-top:1px solid var(--line); }
+.workflow ol { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:16px 0 0; padding:0; list-style:none; counter-reset:workflow; }
+.workflow li { min-height:120px; border-left:2px solid var(--green-soft); padding:10px 14px; display:flex; flex-direction:column; gap:8px; }
+.workflow strong { font-size:16px; }
+.workflow li span { color:var(--muted); line-height:1.5; }
 .stat { min-height:150px; border:1px solid var(--line); border-radius:8px; background:var(--surface); padding:20px; display:flex; flex-direction:column; justify-content:space-between; }
 .stat strong { font-size:38px; } .stat span { color:var(--muted); }
 dialog { width:min(560px,calc(100% - 32px)); border:1px solid var(--line); border-radius:8px; padding:0; background:var(--surface); color:var(--ink); } dialog::backdrop { background:rgba(16,26,21,.45); }
 form { padding:24px; } .dialog-heading { display:flex; justify-content:space-between; align-items:center; } .dialog-heading h2 { margin:0; }
 form label { display:grid; gap:8px; margin-top:18px; font-weight:700; } textarea { width:100%; min-height:92px; resize:vertical; border:1px solid var(--line); border-radius:7px; padding:12px; background:var(--paper); color:var(--ink); }
 .form-error { min-height:20px; margin:10px 0; color:var(--danger); } .dialog-actions { display:flex; justify-content:flex-end; gap:8px; }
-@media(max-width:900px){ .card-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .stats-grid{grid-template-columns:repeat(2,1fr);} }
-@media(max-width:680px){ .topbar{height:64px;padding:0 16px;} .app-shell{display:block;min-height:calc(100vh - 64px);} .sidebar{position:sticky;top:64px;z-index:5;border-right:0;border-bottom:1px solid var(--line);background:var(--surface);padding:8px 12px;display:grid;grid-template-columns:1fr auto;align-items:center;} .sidebar nav{display:flex;} .nav-item{padding:9px 10px;} .sidebar .primary-button{min-height:40px;padding:8px 10px;} .content{padding:24px 16px 40px;} .view-heading{align-items:start;} .search-box{width:150px;} .card-grid{grid-template-columns:1fr;} .stats-grid{grid-template-columns:1fr 1fr;} .study-stage{min-height:380px;} .flashcard{min-height:300px;padding:24px 16px;} }
+@media(max-width:900px){ .card-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .stats-grid{grid-template-columns:repeat(2,1fr);} .about-grid{grid-template-columns:1fr;} .workflow ol{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:680px){ .topbar{height:64px;padding:0 16px;} .app-shell{display:block;min-height:calc(100vh - 64px);} .sidebar{position:sticky;top:64px;z-index:5;border-right:0;border-bottom:1px solid var(--line);background:var(--surface);padding:8px 12px;display:grid;grid-template-columns:1fr auto;align-items:center;} .sidebar nav{display:flex;} .nav-item{padding:9px 8px;} .sidebar .primary-button{min-height:40px;padding:8px 10px;} .content{padding:24px 16px 40px;} .view-heading{align-items:start;} .search-box{width:150px;} .card-grid{grid-template-columns:1fr;} .stats-grid{grid-template-columns:1fr 1fr;} .workflow ol{grid-template-columns:1fr;} .about-lead{font-size:18px;} .study-stage{min-height:380px;} .flashcard{min-height:300px;padding:24px 16px;} }
