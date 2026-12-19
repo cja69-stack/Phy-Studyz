@@ -768,6 +768,7 @@ document.querySelectorAll('.lesson-nav-item').forEach(button => {
     if (button.dataset.lesson === 'l1') {
       showChatPage();
       welcomePanel.innerHTML = originalWelcomeHtml;
+      welcomePanel.classList.add('lesson-page');
       chatTitle.textContent = '1 — Basic Quantities and SI Units';
       rebindL1StudyTools();
       return;
@@ -797,6 +798,7 @@ document.querySelectorAll('.lesson-nav-item').forEach(button => {
     chatMain.querySelector('.chat-header').hidden = false;
     aboutView.hidden = true;
     welcomePanel.hidden = false;
+    welcomePanel.classList.add('lesson-page');
     chatTitle.textContent = sectionTitles[button.dataset.lesson];
 
     const lesson = lessonContent[button.dataset.lesson];

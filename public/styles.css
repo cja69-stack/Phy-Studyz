@@ -86,7 +86,8 @@ form label { display:grid; gap:8px; margin-top:18px; font-weight:700; } textarea
 .chat-header { display:flex; align-items:center; justify-content:space-between; padding:0 20px; border-bottom:1px solid var(--line); }
 .chat-header h1 { max-width:min(720px,60vw); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:16px; }
 .mobile-menu { display:none; width:40px; height:40px; border:1px solid var(--line); border-radius:7px; background:var(--surface); color:var(--ink); }
-.chat-content { min-height:0; overflow-y:auto; }
+.chat-content { min-height:0; overflow-y:auto; background:#fbfcf8; }
+body.dark .chat-content { background:var(--surface); }
 .welcome { min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:28px 24px 110px; }
 .welcome-mark { width:54px; height:54px; display:grid; place-items:center; border-radius:12px; background:var(--green); color:white; font-size:24px; font-weight:800; }
 .welcome h2 { margin:18px 0 8px; font-size:28px; }
@@ -98,7 +99,8 @@ form label { display:grid; gap:8px; margin-top:18px; font-weight:700; } textarea
 .lesson-nav-item { width:100%; min-height:58px; display:grid; grid-template-columns:34px minmax(0,1fr); align-items:center; gap:8px; border:0; border-left:3px solid transparent; border-radius:4px; background:transparent; color:#dfe8e3; text-align:left; padding:8px 10px; }
 .lesson-nav-item > span:first-child { width:30px; height:30px; display:grid; place-items:center; border:1px solid #719084; border-radius:50%; font-size:11px; font-weight:800; }
 .lesson-nav-item.active { border-left-color:#e9c868; background:#24483d; }
-.lesson-page { width:min(820px,calc(100% - 48px)); margin:0 auto; padding:44px 0 120px; }
+.lesson-page { width:min(820px,calc(100% - 48px)); min-height:100%; margin:0 auto; padding:44px 0 120px; background:#fbfcf8; }
+body.dark .lesson-page { background:var(--surface); }
 .lesson-heading h2 { font-family:Georgia,"Times New Roman",serif; font-size:38px; margin:8px 0 12px; }
 .lesson-heading > p:last-child { max-width:680px; color:var(--muted); line-height:1.65; }
 .lesson-section { border-top:1px solid #dde4d9; padding:24px 0; }
