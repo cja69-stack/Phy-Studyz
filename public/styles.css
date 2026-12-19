@@ -73,7 +73,7 @@ form label { display:grid; gap:8px; margin-top:18px; font-weight:700; } textarea
 .new-chat-button:hover { background:#2a3831; }
 .session-heading { margin-top:8px; padding:8px 6px 4px; display:flex; justify-content:space-between; align-items:center; color:#9fb0a7; font-size:12px; text-transform:uppercase; font-weight:800; }
 .sidebar-icon { border:0; background:transparent; color:#9fb0a7; width:30px; height:30px; }
-.lesson-nav-item:nth-of-type(n+2) { opacity:.62; }
+.lesson-nav-item:nth-of-type(n+2) { opacity:1; }
 .chat-list { flex:1; min-height:0; overflow-y:auto; display:grid; align-content:start; gap:4px; }
 .chat-row { min-width:0; min-height:42px; display:grid; grid-template-columns:minmax(0,1fr) 32px; align-items:center; border-radius:7px; }
 .chat-row.active { background:#35483e; }
@@ -94,9 +94,10 @@ form label { display:grid; gap:8px; margin-top:18px; font-weight:700; } textarea
 .prompt-grid button { min-height:92px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); padding:14px; text-align:left; line-height:1.4; }
 .prompt-grid button:hover { border-color:#9cafa4; }
 .lesson-nav { margin-top:8px; }
-.lesson-nav-item { width:100%; min-height:58px; display:grid; grid-template-columns:34px minmax(0,1fr); align-items:center; gap:8px; border:0; border-left:3px solid transparent; border-radius:4px; background:transparent; color:#dfe8e3; text-align:left; padding:8px 10px; }
+.lesson-nav-item { width:100%; min-height:58px; display:grid; grid-template-columns:34px minmax(0,1fr); align-items:center; gap:8px; border:0; border-left:3px solid transparent; border-radius:4px; background:transparent; color:#edf3ee; text-align:left; padding:8px 10px; opacity:1; }
 .lesson-nav-item > span:first-child { width:30px; height:30px; display:grid; place-items:center; border:1px solid #719084; border-radius:50%; font-size:11px; font-weight:800; }
-.lesson-nav-item.active { border-left-color:#e9c868; background:#24483d; }
+.lesson-nav-item.active { border-left-color:#e9c868; background:#24483d; color:#edf3ee; opacity:1; }
+.lesson-nav-item.active > span:first-child { border-color:#9bb4a7; color:#edf3ee; }
 .lesson-page { width:min(820px,calc(100% - 48px)); margin:0 auto; padding:44px 0 120px; }
 .lesson-heading h2 { font-family:Georgia,"Times New Roman",serif; font-size:38px; margin:8px 0 12px; }
 .lesson-heading > p:last-child { max-width:680px; color:var(--muted); line-height:1.65; }
