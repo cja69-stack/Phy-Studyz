@@ -242,6 +242,80 @@ const l1Test = [
 
 let activeLesson = 'l1';
 
+const formulaSets = {
+  l2: [
+    { label:'average speed', numerator:'distance', denominator:'time' },
+    { label:'displacement', numerator:'Δx = x₂ − x₁', denominator:'' },
+    { label:'average velocity', numerator:'Δx', denominator:'Δt' },
+    { label:'average acceleration', numerator:'Δv', denominator:'Δt' }
+  ],
+  l3: [
+    { label:'x-component', numerator:'F cos θ', denominator:'' },
+    { label:'y-component', numerator:'F sin θ', denominator:'' },
+    { label:'resultant', numerator:'√(x² + y²)', denominator:'' }
+  ],
+  l4: [
+    { label:'first law', numerator:'ΣF = 0', denominator:'' },
+    { label:'second law', numerator:'ΣF = ma', denominator:'' },
+    { label:'weight', numerator:'mg', denominator:'' }
+  ],
+  l5: [
+    { label:'weight', numerator:'mg', denominator:'' },
+    { label:'kinetic friction', numerator:'fₖ = μₖN', denominator:'' },
+    { label:'net force', numerator:'ΣF = ma', denominator:'' }
+  ],
+  l6: [
+    { label:'force balance', numerator:'ΣFₓ = maₓ', denominator:'' },
+    { label:'vertical balance', numerator:'ΣFᵧ = maᵧ', denominator:'' },
+    { label:'incline component', numerator:'mg sin θ', denominator:'' }
+  ],
+  l7: [
+    { label:'tangential speed', numerator:'2πr', denominator:'T' },
+    { label:'centripetal acceleration', numerator:'v²', denominator:'r' },
+    { label:'centripetal force', numerator:'mv²', denominator:'r' }
+  ],
+  l8: [
+    { label:'work', numerator:'Fd cos θ', denominator:'' },
+    { label:'kinetic energy', numerator:'½mv²', denominator:'' },
+    { label:'work-energy theorem', numerator:'Wₙₑₜ = ΔKE', denominator:'' }
+  ],
+  l9: [
+    { label:'gravitational potential', numerator:'mgh', denominator:'' },
+    { label:'mechanical energy', numerator:'KE + PE', denominator:'' },
+    { label:'power', numerator:'W', denominator:'t' }
+  ],
+  l10: [
+    { label:'momentum', numerator:'mv', denominator:'' },
+    { label:'impulse', numerator:'FΔt', denominator:'' },
+    { label:'impulse-momentum', numerator:'J = Δp', denominator:'' }
+  ],
+  l11: [
+    { label:'momentum conservation', numerator:'Σpᵢ = Σpₓ', denominator:'' },
+    { label:'combined speed', numerator:'m₁v₁ + m₂v₂', denominator:'m₁ + m₂' },
+    { label:'elastic energy', numerator:'½m₁v₁² + ½m₂v₂²', denominator:'' }
+  ],
+  l12: [
+    { label:'tangential speed', numerator:'rω', denominator:'' },
+    { label:'tangential acceleration', numerator:'rα', denominator:'' },
+    { label:'angular position', numerator:'Δθ', denominator:'' }
+  ],
+  l13: [
+    { label:'torque', numerator:'rF sin θ', denominator:'' },
+    { label:'rotational law', numerator:'Στ = Iα', denominator:'' },
+    { label:'angular momentum', numerator:'Iω', denominator:'' }
+  ],
+  l14: [
+    { label:'force balance', numerator:'ΣFₓ = 0 and ΣFᵧ = 0', denominator:'' },
+    { label:'torque balance', numerator:'Στ = 0', denominator:'' },
+    { label:'torque', numerator:'rF sin θ', denominator:'' }
+  ],
+  l15: [
+    { label:'gravitational force', numerator:'Gm₁m₂', denominator:'r²' },
+    { label:'weight', numerator:'mg', denominator:'' },
+    { label:'orbital force', numerator:'mv²', denominator:'r' }
+  ]
+};
+
 const lessonContent = {
   l2: {
     title:'Moving in a Straight Line',
@@ -511,8 +585,22 @@ document.querySelectorAll('.lesson-nav-item').forEach(button => {
           <h3>${index + 1}. ${escapeHtml(section[0])}</h3>
           <p>${escapeHtml(section[1])}</p>
         </section>`).join('')}
+      ${(formulaSets[button.dataset.lesson] || []).length ? `
       <section class="lesson-section">
-        <h3>10. Worked example</h3>
+        <h3>${lesson.sections.length + 1}. Formula sheet</h3>
+        <div class="formula-grid">
+          ${formulaSets[button.dataset.lesson].map(formula => `
+            <div class="equation-display">
+              <span>${escapeHtml(formula.label)}</span>
+              <strong>=</strong>
+              ${formula.denominator
+                ? `<span><i>${escapeHtml(formula.numerator)}</i><b>${escapeHtml(formula.denominator)}</b></span>`
+                : `<span><i>${escapeHtml(formula.numerator)}</i></span>`}
+            </div>`).join('')}
+        </div>
+      </section>` : ''}
+      <section class="lesson-section">
+        <h3>${lesson.sections.length + ((formulaSets[button.dataset.lesson] || []).length ? 2 : 1)}. Worked example</h3>
         <div class="worked-example">
           <div class="worked-row"><span>Given</span><strong>${escapeHtml(lesson.example.given)}</strong></div>
           <div class="worked-row"><span>Calculation</span><strong>${escapeHtml(lesson.example.calculation)}</strong></div>
@@ -521,7 +609,7 @@ document.querySelectorAll('.lesson-nav-item').forEach(button => {
         </div>
       </section>
       <section class="lesson-section warning-section">
-        <h3>11. Always check units and directions</h3>
+        <h3>${lesson.sections.length + ((formulaSets[button.dataset.lesson] || []).length ? 3 : 2)}. Always check units and directions</h3>
         <p>${escapeHtml(lesson.warning)}</p>
       </section>
       <div class="lesson-actions">
