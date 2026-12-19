@@ -15,6 +15,7 @@ const aboutView = document.querySelector('#aboutView');
 const composer = document.querySelector('.composer');
 const chatMain = document.querySelector('#chatMain');
 let showingAbout = false;
+const originalWelcomeHtml = welcomePanel.innerHTML;
 
 chats = [];
 activeChatId = null;
@@ -329,6 +330,16 @@ function renderStudyTool(mode) {
   }
 }
 
+function rebindL1StudyTools() {
+  document.querySelectorAll('[data-study-mode]').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('[data-study-mode]').forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      renderStudyTool(button.dataset.studyMode);
+    });
+  });
+}
+
 document.querySelectorAll('[data-study-mode]').forEach(button => {
   button.addEventListener('click', () => {
     document.querySelectorAll('[data-study-mode]').forEach(item => item.classList.remove('active'));
@@ -374,6 +385,9 @@ document.querySelectorAll('.lesson-nav-item').forEach(button => {
 
     if (button.dataset.lesson === 'l1') {
       showChatPage();
+      welcomePanel.innerHTML = originalWelcomeHtml;
+      chatTitle.textContent = '1 — Fundamental Quantities & Units';
+      rebindL1StudyTools();
       return;
     }
 
