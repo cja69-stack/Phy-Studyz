@@ -132,7 +132,7 @@ function showChatPage() {
   aboutView.hidden = true;
   welcomePanel.hidden = false;
   if (messagesElement) messagesElement.hidden = true;
-  chatTitle.textContent = 'L1 — Fundamental Quantities & Units';
+  chatTitle.textContent = '1 — Fundamental Quantities & Units';
   renderStudyTool('learn');
 }
 
@@ -226,8 +226,8 @@ const l1Flashcards = [
 const l1Test = [
   { question: 'A runner covers 120 m in 15 s. What is average speed?', options: ['8 m/s', '135 m/s', '0.125 m/s', '1800 m/s'], answer: 0 },
   { question: 'Which pair uses SI units correctly?', options: ['meter and pound', 'kilogram and second', 'mile and kilogram', 'foot and newton'], answer: 1 },
-  { question: 'What are the fundamental mechanics quantities in L1?', options: ['Speed, force, and energy', 'Length, mass, and time', 'Area, volume, and density', 'Distance, velocity, and acceleration'], answer: 1 },
-  { question: 'Why was the NASA unit case important?', options: ['It showed that graphs are unnecessary', 'A pound-second and newton-second mismatch contributed to the failure', 'It proved kilogram and gram are identical', 'It replaced SI units'], answer: 1 }
+  { question: 'What are the three basic mechanics quantities?', options: ['Speed, force, and energy', 'Length, mass, and time', 'Area, volume, and density', 'Distance, velocity, and acceleration'], answer: 1 },
+  { question: 'Which unit should be written for a distance measurement?', options: ['Seconds', 'Meters', 'Kilograms', 'Meters per second'], answer: 1 }
 ];
 
 const topicContent = {
@@ -364,7 +364,7 @@ if (localStorage.getItem('studyz.theme') === 'dark') document.body.classList.add
 welcomePanel.hidden = false;
 if (messagesElement) messagesElement.hidden = true;
 chatMain.querySelector('.chat-header').hidden = false;
-chatTitle.textContent = 'L1 — Fundamental Quantities & Units';
+chatTitle.textContent = '1 — Fundamental Quantities & Units';
 renderStudyTool('learn');
 
 document.querySelectorAll('.lesson-nav-item').forEach(button => {
@@ -378,10 +378,10 @@ document.querySelectorAll('.lesson-nav-item').forEach(button => {
     }
 
     const sectionTitles = {
-      l2: 'L2 — Motion in One Dimension',
-      l3: 'L3 — Vectors',
-      l4: 'L4 — Projectiles',
-      l5: 'L5 — Newton’s Laws'
+      l2: '2 — Motion in One Dimension',
+      l3: '3 — Vectors',
+      l4: '4 — Projectiles',
+      l5: '5 — Newton’s Laws'
     };
 
     showingAbout = false;
