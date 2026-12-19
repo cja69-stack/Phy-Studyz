@@ -24,7 +24,7 @@ Phy Studez helps students turn introductory mechanics topics into active-recall 
 
 ## Live website
 
-https://studyz-omega.vercel.app/?fresh=854ac57
+https://studyz-omega.vercel.app/?fresh=1b4d757
 
 ## Deployment
 
