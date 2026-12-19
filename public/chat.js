@@ -16,7 +16,7 @@ const composer = document.querySelector('.composer');
 const chatMain = document.querySelector('#chatMain');
 let showingAbout = false;
 
-if (!chats.length) createChat('Physics 1 study chat', false);
+if (!chats.length) chats = [{ id: makeId(), title: 'L1 — Fundamental Quantities & Units', createdAt: Date.now(), updatedAt: Date.now(), messages: [] }];
 if (!chats.some(chat => chat.id === activeChatId)) activeChatId = chats[0].id;
 
 function loadChats() {
@@ -76,12 +76,7 @@ function escapeHtml(value) {
 }
 
 function renderChatList() {
-  chatList.innerHTML = chats.map(chat => `
-    <div class="chat-row${chat.id === activeChatId ? ' active' : ''}" data-chat-id="${chat.id}">
-      <button class="chat-row-button" type="button" data-open-chat="${chat.id}">${escapeHtml(chat.title)}</button>
-      <button class="chat-delete" type="button" data-delete-chat="${chat.id}" aria-label="Delete ${escapeHtml(chat.title)}">×</button>
-    </div>
-  `).join('');
+  // Lecture sections are defined in index.html and remain independently selectable.
 }
 
 function renderMessages() {
@@ -191,20 +186,6 @@ async function sendMessage() {
   render();
 }
 
-composerForm.addEventListener('submit', async event => {
-  event.preventDefault();
-
-  try {
-    await fetch('/api/chats/validate', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: messageInput.value })
-    });
-  } catch {}
-
-  sendMessage();
-});
-
 chatList.addEventListener('click', event => {
   const openButton = event.target.closest('[data-open-chat]');
   const deleteButton = event.target.closest('[data-delete-chat]');
@@ -227,13 +208,6 @@ chatList.addEventListener('click', event => {
   }
 });
 
-document.querySelector('#newChatButton').addEventListener('click', () => createChat());
-document.querySelector('#clearChatsButton').addEventListener('click', () => {
-  if (!confirm('Delete all saved study chats?')) return;
-  chats = [];
-  createChat('Physics 1 study chat', true);
-});
-
 document.querySelector('#aboutButton').addEventListener('click', showAboutPage);
 
 document.querySelector('#mobileMenuButton').addEventListener('click', () => sidebar.classList.toggle('open'));
@@ -241,6 +215,21 @@ document.querySelector('#themeButton').addEventListener('click', () => {
   document.body.classList.toggle('dark');
   localStorage.setItem('studyz.theme', document.body.classList.contains('dark') ? 'dark' : 'light');
 });
+
+const l1Flashcards = [
+  { front: 'What are the three fundamental quantities emphasized in this lesson?', back: 'Length, mass, and time.' },
+  { front: 'Which SI unit measures length?', back: 'Meter (m).' },
+  { front: 'How is average speed calculated?', back: 'Average speed = distance ÷ time.' },
+  { front: 'Why can unit mismatches create serious errors?', back: 'The same numeric magnitude can represent different physical quantities when units do not match.' },
+  { front: 'What unit is commonly used for force instead of pounds?', back: 'Newton (N).' }
+];
+
+const l1Test = [
+  { question: 'A runner covers 120 m in 15 s. What is average speed?', options: ['8 m/s', '135 m/s', '0.125 m/s', '1800 m/s'], answer: 0 },
+  { question: 'Which pair uses SI units correctly?', options: ['meter and pound', 'kilogram and second', 'mile and kilogram', 'foot and newton'], answer: 1 },
+  { question: 'What are the fundamental mechanics quantities in L1?', options: ['Speed, force, and energy', 'Length, mass, and time', 'Area, volume, and density', 'Distance, velocity, and acceleration'], answer: 1 },
+  { question: 'Why was the NASA unit case important?', options: ['It showed that graphs are unnecessary', 'A pound-second and newton-second mismatch contributed to the failure', 'It proved kilogram and gram are identical', 'It replaced SI units'], answer: 1 }
+];
 
 const topicContent = {
   kinematics: {
@@ -301,27 +290,80 @@ function renderTopic(topicKey) {
     </article>`;
 }
 
-document.querySelectorAll('.topic-tab').forEach(button => {
+let currentFlashcard = 0;
+let flashcardVisible = false;
+let testAnswers = [];
+
+function renderStudyTool(mode) {
+  const tool = document.querySelector('#studyTool');
+  if (!tool) return;
+
+  if (mode === 'flashcards') {
+    const card = l1Flashcards[currentFlashcard];
+    tool.innerHTML = `
+      <article class="flashcard-study">
+        <p class="tool-count">Card ${currentFlashcard + 1} of ${l1Flashcards.length}</p>
+        <h3>${flashcardVisible ? escapeHtml(card.back) : escapeHtml(card.front)}</h3>
+        <div class="study-tool-actions">
+          <button type="button" data-flashcard-action="flip">${flashcardVisible ? 'Show question' : 'Show answer'}</button>
+          <button type="button" data-flashcard-action="next">Next card</button>
+        </div>
+      </article>`;
+  } else if (mode === 'test') {
+    tool.innerHTML = `
+      <article class="test-study">
+        <p class="tool-count">Check your understanding</p>
+        ${l1Test.map((item, questionIndex) => `
+          <fieldset>
+            <legend>${questionIndex + 1}. ${escapeHtml(item.question)}</legend>
+            ${item.options.map((option, optionIndex) => `<label><input type="radio" name="l1-q${questionIndex}" value="${optionIndex}"> ${escapeHtml(option)}</label>`).join('')}
+          </fieldset>`).join('')}
+        <button type="button" data-test-action="submit">Submit test</button>
+        <p class="test-result" id="testResult"></p>
+      </article>`;
+  } else {
+    tool.innerHTML = `
+      <article class="learn-summary">
+        <h3>Study checkpoint</h3>
+        <p>Describe in your own words why a measurement needs both a number and a unit. Then explain why <strong>distance ÷ time</strong> creates a derived unit.</p>
+      </article>`;
+  }
+}
+
+document.querySelectorAll('[data-study-mode]').forEach(button => {
   button.addEventListener('click', () => {
-    document.querySelectorAll('.topic-tab').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('[data-study-mode]').forEach(item => item.classList.remove('active'));
     button.classList.add('active');
-    renderTopic(button.dataset.topic);
+    renderStudyTool(button.dataset.studyMode);
   });
 });
 
-renderTopic('kinematics');
+document.querySelector('#studyTool')?.addEventListener('click', event => {
+  const flashcardButton = event.target.closest('[data-flashcard-action]');
+  if (flashcardButton) {
+    if (flashcardButton.dataset.flashcardAction === 'flip') flashcardVisible = !flashcardVisible;
+    if (flashcardButton.dataset.flashcardAction === 'next') {
+      currentFlashcard = (currentFlashcard + 1) % l1Flashcards.length;
+      flashcardVisible = false;
+    }
+    renderStudyTool('flashcards');
+  }
 
-messageInput.addEventListener('input', () => {
-  messageInput.style.height = 'auto';
-  messageInput.style.height = `${Math.min(messageInput.scrollHeight, 180)}px`;
-});
-
-messageInput.addEventListener('keydown', event => {
-  if (event.key === 'Enter' && !event.shiftKey) {
-    event.preventDefault();
-    sendMessage();
+  if (event.target.closest('[data-test-action]')) {
+    let score = 0;
+    l1Test.forEach((item, questionIndex) => {
+      const selected = document.querySelector(`input[name="l1-q${questionIndex}"]:checked`);
+      if (selected && Number(selected.value) === item.answer) score += 1;
+    });
+    document.querySelector('#testResult').textContent = `Score: ${score} / ${l1Test.length}`;
   }
 });
 
+renderStudyTool('learn');
+
 if (localStorage.getItem('studyz.theme') === 'dark') document.body.classList.add('dark');
-render();
+welcomePanel.hidden = false;
+if (messagesElement) messagesElement.hidden = true;
+chatMain.querySelector('.chat-header').hidden = false;
+chatTitle.textContent = 'L1 — Fundamental Quantities & Units';
+renderStudyTool('learn');
