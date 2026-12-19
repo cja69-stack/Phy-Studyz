@@ -82,9 +82,20 @@ function openCardDialog(card = null) {
 
 async function submitCard(event) {
   event.preventDefault();
-  const question = document.querySelector('#questionInput').value;
-  const answer = document.querySelector('#answerInput').value;
+  const question = document.querySelector('#questionInput').value.trim();
+  const answer = document.querySelector('#answerInput').value.trim();
   const errorElement = document.querySelector('#formError');
+
+  let validatedCard = null;
+
+  if (!question || !answer) {
+    errorElement.textContent = 'Question and answer cannot be empty.';
+    return;
+  }
+  if (question.length > 300 || answer.length > 1000) {
+    errorElement.textContent = 'Question or answer is too large.';
+    return;
+  }
 
   try {
     const response = await fetch('/api/cards/validate', {
@@ -92,27 +103,24 @@ async function submitCard(event) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ question, answer })
     });
-    const text = await response.text();
-    let result = {};
-    try {
-      result = text ? JSON.parse(text) : {};
-    } catch {
-      throw new Error('The server returned an invalid response.');
+    if (response.ok) {
+      const result = await response.json();
+      validatedCard = result.card;
     }
-    if (!response.ok) throw new Error(result.error || 'Could not validate this card.');
-
-    if (editingId) {
-      cards = cards.map(card => card.id === editingId ? { ...card, ...result.card } : card);
-    } else {
-      cards.unshift({ id: crypto.randomUUID(), ...result.card, mastered: false, reviews: 0 });
-    }
-
-    saveCards();
-    cardDialog.close();
-    renderCards();
-  } catch (error) {
-    errorElement.textContent = error.message;
+  } catch {
+    validatedCard = null;
   }
+
+  const cardValue = validatedCard || { question, answer };
+  if (editingId) {
+    cards = cards.map(card => card.id === editingId ? { ...card, ...cardValue } : card);
+  } else {
+    cards.unshift({ id: crypto.randomUUID(), ...cardValue, mastered: false, reviews: 0 });
+  }
+
+  saveCards();
+  cardDialog.close();
+  renderCards();
 }
 
 function startStudy() {
