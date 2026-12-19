@@ -13,6 +13,7 @@ const composerForm = document.querySelector('#composerForm');
 const sidebar = document.querySelector('.chat-sidebar');
 const aboutView = document.querySelector('#aboutView');
 const composer = document.querySelector('.composer');
+const chatMain = document.querySelector('#chatMain');
 let showingAbout = false;
 
 if (!chats.length) createChat('New study chat', false);
@@ -107,16 +108,23 @@ function render() {
 
 function showAboutPage() {
   showingAbout = true;
-  chatTitle.textContent = 'About Studyz';
+  sidebar.classList.remove('open');
+  document.body.classList.add('about-mode');
+  document.querySelector('.chat-app').classList.add('about-app');
+  chatMain.hidden = false;
+  chatMain.querySelector('.chat-header').hidden = true;
   aboutView.hidden = false;
   welcomePanel.hidden = true;
   messagesElement.hidden = true;
   composer.hidden = true;
-  sidebar.classList.remove('open');
 }
 
 function showChatPage() {
   showingAbout = false;
+  document.body.classList.remove('about-mode');
+  document.querySelector('.chat-app').classList.remove('about-app');
+  chatMain.hidden = false;
+  chatMain.querySelector('.chat-header').hidden = false;
   aboutView.hidden = true;
   welcomePanel.hidden = activeChat().messages.length > 0;
   messagesElement.hidden = activeChat().messages.length === 0;
