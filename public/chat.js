@@ -238,6 +238,99 @@ const l1Test = [
   { question: 'Which unit should be written for a distance measurement?', options: ['Seconds', 'Meters', 'Kilograms', 'Meters per second'], answer: 1 }
 ];
 
+let activeLesson = 'l1';
+
+const lessonContent = {
+  l2: {
+    title: 'Motion in One Dimension', eyebrow: 'Section 2 · Kinematics',
+    intro: 'Motion in one dimension describes how position changes along a straight line. Direction is represented with positive and negative signs.',
+    sections: [
+      { title: 'Position and displacement', text: 'Position tells where an object is. Displacement is the change in position: Δx = x − x₀.' },
+      { title: 'Velocity', text: 'Velocity describes how quickly position changes and includes direction. Average velocity is displacement divided by elapsed time.' },
+      { title: 'Acceleration', text: 'Acceleration describes how velocity changes with time. It can mean speeding up, slowing down, or changing direction.' },
+      { title: 'Constant-acceleration equations', text: 'Use a constant-acceleration equation only when acceleration remains constant. Choose the equation that includes the known variables and unknown.' }
+    ],
+    example: { given: 'A bicycle starts from rest and accelerates at 2 m/s² for 6 s.', calculation: 'v = v₀ + at = 0 + (2)(6)', answer: '12 m/s', interpretation: 'The bicycle moves at 12 m/s in the chosen positive direction after 6 seconds.' },
+    warning: 'Always include direction and the correct unit for position, velocity, or acceleration.',
+    flashcards: [
+      { front: 'What is displacement?', options: ['Total path length', 'Change in position', 'Elapsed time'], answer: 1 },
+      { front: 'Which quantity includes direction?', options: ['Distance', 'Speed', 'Velocity'], answer: 2 },
+      { front: 'What does acceleration measure?', options: ['Change in velocity', 'Change in position only', 'Change in mass'], answer: 0 }
+    ],
+    test: [
+      { question: 'A cart changes velocity from 2 m/s to 8 m/s in 3 s. What is acceleration?', options: ['2 m/s²', '6 m/s²', '10 m/s²'], answer: 0 },
+      { question: 'Which quantity is displacement?', options: ['Δx', 'Speed', 'Time'], answer: 0 },
+      { question: 'Constant acceleration means velocity changes by what amount each second?', options: ['An increasing amount', 'The same amount', 'No amount'], answer: 1 }
+    ]
+  },
+  l3: {
+    title: 'Vectors', eyebrow: 'Section 3 · Vector Analysis',
+    intro: 'Vectors have both magnitude and direction. In Physics 1, vectors are commonly broken into horizontal and vertical components.',
+    sections: [
+      { title: 'Magnitude and direction', text: 'Magnitude is the size of a vector. Direction identifies where the vector points.' },
+      { title: 'Components', text: 'A vector can be written with x- and y-components using cosine and sine.' },
+      { title: 'Adding vectors', text: 'Add components from the same axis. Then combine the resulting components.' },
+      { title: 'Vector subtraction', text: 'Subtracting a vector means adding a vector with the opposite direction.' }
+    ],
+    example: { given: 'A displacement has components 3 m east and 4 m north.', calculation: 'R = √(3² + 4²)', answer: '5 m', interpretation: 'The resultant displacement is 5 m northeast.' },
+    warning: 'Do not add vector directions as if they were ordinary numbers. Resolve components first.',
+    flashcards: [
+      { front: 'A vector has which two properties?', options: ['Magnitude and direction', 'Mass and volume', 'Speed and time'], answer: 0 },
+      { front: 'How do you find the x-component of a vector at angle θ?', options: ['F sin θ', 'F cos θ', 'F tan θ'], answer: 1 },
+      { front: 'How should vector components be added?', options: ['All at once', 'By matching axes', 'Only by magnitude'], answer: 1 }
+    ],
+    test: [
+      { question: 'What is the magnitude of a 3 m and 4 m perpendicular vector sum?', options: ['5 m', '7 m', '12 m'], answer: 0 },
+      { question: 'Which formula finds the y-component?', options: ['F cos θ', 'F sin θ', 'F/t'], answer: 1 },
+      { question: 'Which quantity is not a vector?', options: ['Velocity', 'Force', 'Mass'], answer: 2 }
+    ]
+  },
+  l4: {
+    title: 'Projectiles', eyebrow: 'Section 4 · Two-Dimensional Motion',
+    intro: 'A projectile moves horizontally and vertically at the same time. Gravity changes vertical motion, but not horizontal motion when air resistance is ignored.',
+    sections: [
+      { title: 'Resolve the initial velocity', text: 'Separate the initial velocity into horizontal and vertical components.' },
+      { title: 'Horizontal motion', text: 'Horizontal velocity remains constant when air resistance is ignored.' },
+      { title: 'Vertical motion', text: 'Vertical velocity changes because acceleration from gravity is constant downward.' },
+      { title: 'Link the directions', text: 'Horizontal and vertical motion share time, but they use separate motion equations.' }
+    ],
+    example: { given: 'A ball rolls horizontally at 5 m/s from a 20 m-high table.', calculation: 't = √(2h/g) = √(40/9.8)', answer: 'About 2.0 s', interpretation: 'The ball lands about 10 m from the table: Δx = (5)(2.0).' },
+    warning: 'Keep x and y components separate. Do not assign the full launch velocity to both axes.',
+    flashcards: [
+      { front: 'What acceleration acts vertically on an ideal projectile?', options: ['Zero', 'Gravity downward', 'Gravity upward'], answer: 1 },
+      { front: 'What happens to horizontal velocity without air resistance?', options: ['It remains constant', 'It doubles', 'It becomes zero'], answer: 0 },
+      { front: 'What variable links horizontal and vertical motion?', options: ['Mass', 'Time', 'Angle only'], answer: 1 }
+    ],
+    test: [
+      { question: 'Ignoring air resistance, horizontal acceleration is:', options: ['0 m/s²', '9.8 m/s²', 'Variable'], answer: 0 },
+      { question: 'Vertical acceleration is:', options: ['Zero', '9.8 m/s² downward', '9.8 m/s² upward'], answer: 1 },
+      { question: 'The horizontal and vertical motions share:', options: ['Time', 'Initial position', 'Mass'], answer: 0 }
+    ]
+  },
+  l5: {
+    title: 'Newton’s Laws', eyebrow: 'Section 5 · Forces',
+    intro: 'Newton’s laws connect forces, mass, and acceleration. Free-body diagrams help show every force acting on one object.',
+    sections: [
+      { title: 'First law', text: 'An object maintains constant velocity unless acted on by a nonzero net force.' },
+      { title: 'Second law', text: 'Net force equals mass times acceleration: ΣF = ma.' },
+      { title: 'Third law', text: 'Forces between two objects occur in equal-magnitude, opposite-direction pairs.' },
+      { title: 'Applying the laws', text: 'Choose an object, draw forces, select axes, sum forces, and solve for unknowns.' }
+    ],
+    example: { given: 'A 5 kg object experiences a 10 N net force.', calculation: 'a = ΣF/m = 10/5', answer: '2 m/s²', interpretation: 'The object accelerates at 2 m/s² in the net-force direction.' },
+    warning: 'Check signs, units, and whether every force is acting on the chosen object.',
+    flashcards: [
+      { front: 'Which equation represents Newton’s second law?', options: ['ΣF = ma', 'F = mg', 'p = mv'], answer: 0 },
+      { front: 'Newton’s third-law force pair acts on:', options: ['The same object', 'Two different objects', 'Only the heavier object'], answer: 1 },
+      { front: 'Zero net force produces:', options: ['Constant velocity', 'Always zero velocity', 'Always acceleration'], answer: 0 }
+    ],
+    test: [
+      { question: 'A 5 kg box has 15 N net force. What is acceleration?', options: ['3 m/s²', '75 m/s²', '10 m/s²'], answer: 0 },
+      { question: 'Newton’s second law is:', options: ['F = mv', 'ΣF = ma', 'W = ma'], answer: 1 },
+      { question: 'Third-law pairs act on:', options: ['The same object', 'Different objects', 'Only one object'], answer: 1 }
+    ]
+  }
+};
+
 const topicContent = {
   kinematics: {
     title: 'Kinematics',
@@ -300,15 +393,21 @@ function renderTopic(topicKey) {
 let currentFlashcard = 0;
 let flashcardChecked = false;
 
+function getActiveStudyData() {
+  if (activeLesson === 'l1') return { flashcards: l1Flashcards, test: l1Test };
+  return { flashcards: lessonContent[activeLesson].flashcards, test: lessonContent[activeLesson].test };
+}
+
 function renderStudyTool(mode) {
   const tool = document.querySelector('#studyTool');
   if (!tool) return;
+  const studyData = getActiveStudyData();
 
   if (mode === 'flashcards') {
-    const card = l1Flashcards[currentFlashcard];
+    const card = studyData.flashcards[currentFlashcard % studyData.flashcards.length];
     tool.innerHTML = `
       <article class="flashcard-study">
-        <p class="tool-count">Card ${currentFlashcard + 1} of ${l1Flashcards.length}</p>
+        <p class="tool-count">Card ${(currentFlashcard % studyData.flashcards.length) + 1} of ${studyData.flashcards.length}</p>
         <h3>${escapeHtml(card.front)}</h3>
         <div class="flashcard-options">
           ${card.options.map((option, optionIndex) => `<label><input type="radio" name="flashcard-choice" value="${optionIndex}"> ${escapeHtml(option)}</label>`).join('')}
@@ -323,7 +422,7 @@ function renderStudyTool(mode) {
     tool.innerHTML = `
       <article class="test-study">
         <p class="tool-count">Check your understanding</p>
-        ${l1Test.map((item, questionIndex) => `
+        ${studyData.test.map((item, questionIndex) => `
           <fieldset>
             <legend>${questionIndex + 1}. ${escapeHtml(item.question)}</legend>
             ${item.options.map((option, optionIndex) => `<label><input type="radio" name="l1-q${questionIndex}" value="${optionIndex}"> ${escapeHtml(option)}</label>`).join('')}
@@ -352,7 +451,7 @@ document.querySelectorAll('[data-study-mode]').forEach(button => {
   });
 });
 
-document.querySelector('#studyTool')?.addEventListener('click', event => {
+chatMain.addEventListener('click', event => {
   const flashcardButton = event.target.closest('[data-flashcard-action]');
   if (flashcardButton) {
     if (flashcardButton.dataset.flashcardAction === 'check') {
@@ -362,14 +461,16 @@ document.querySelector('#studyTool')?.addEventListener('click', event => {
         feedback.textContent = 'Choose an answer before checking.';
         feedback.className = 'flashcard-feedback incorrect';
       } else {
-        const card = l1Flashcards[currentFlashcard];
+        const studyData = getActiveStudyData();
+        const card = studyData.flashcards[currentFlashcard % studyData.flashcards.length];
         const isCorrect = Number(selected.value) === card.answer;
         feedback.textContent = isCorrect ? 'Correct.' : `Incorrect. The correct answer is: ${card.options[card.answer]}`;
         feedback.className = `flashcard-feedback ${isCorrect ? 'correct' : 'incorrect'}`;
       }
     }
     if (flashcardButton.dataset.flashcardAction === 'next') {
-      currentFlashcard = (currentFlashcard + 1) % l1Flashcards.length;
+      const studyData = getActiveStudyData();
+      currentFlashcard = (currentFlashcard + 1) % studyData.flashcards.length;
       renderStudyTool('flashcards');
     }
   }
@@ -377,7 +478,8 @@ document.querySelector('#studyTool')?.addEventListener('click', event => {
   if (event.target.closest('[data-test-action]')) {
     let score = 0;
     let unanswered = 0;
-    l1Test.forEach((item, questionIndex) => {
+    const studyData = getActiveStudyData();
+    studyData.test.forEach((item, questionIndex) => {
       const selected = document.querySelector(`input[name="l1-q${questionIndex}"]:checked`);
       const fieldset = document.querySelectorAll('.test-study fieldset')[questionIndex];
       fieldset.classList.remove('correct-answer', 'wrong-answer');
@@ -391,9 +493,9 @@ document.querySelector('#studyTool')?.addEventListener('click', event => {
         fieldset.classList.add('wrong-answer');
       }
     });
-    const percent = Math.round((score / l1Test.length) * 100);
+    const percent = Math.round((score / studyData.test.length) * 100);
     const result = document.querySelector('#testResult');
-    result.textContent = `Grade: ${percent}% — ${score} correct out of ${l1Test.length}${unanswered ? ` (${unanswered} unanswered)` : ''}`;
+    result.textContent = `Grade: ${percent}% — ${score} correct out of ${studyData.test.length}${unanswered ? ` (${unanswered} unanswered)` : ''}`;
     result.className = `test-result ${percent >= 70 ? 'correct' : 'incorrect'}`;
   }
 });
@@ -411,6 +513,9 @@ document.querySelectorAll('.lesson-nav-item').forEach(button => {
   button.addEventListener('click', () => {
     document.querySelectorAll('.lesson-nav-item').forEach(item => item.classList.remove('active'));
     button.classList.add('active');
+
+    activeLesson = button.dataset.lesson;
+    currentFlashcard = 0;
 
     if (button.dataset.lesson === 'l1') {
       showChatPage();
@@ -436,11 +541,37 @@ document.querySelectorAll('.lesson-nav-item').forEach(button => {
     welcomePanel.hidden = false;
     chatTitle.textContent = sectionTitles[button.dataset.lesson];
 
+    const lesson = lessonContent[button.dataset.lesson];
     welcomePanel.innerHTML = `
       <div class="lesson-heading">
-        <p class="eyebrow">Physics 1 lecture</p>
-        <h2>${escapeHtml(sectionTitles[button.dataset.lesson])}</h2>
-        <p>This section is ready for the file content. Add the lesson text to replace this placeholder with the complete rewritten lesson, examples, flashcards, and test.</p>
-      </div>`;
+        <p class="eyebrow">${escapeHtml(lesson.eyebrow)}</p>
+        <h2>${escapeHtml(lesson.title)}</h2>
+        <p>${escapeHtml(lesson.intro)}</p>
+      </div>
+      ${lesson.sections.map((section, index) => `
+        <section class="lesson-section">
+          <h3>${index + 1}. ${escapeHtml(section.title)}</h3>
+          <p>${escapeHtml(section.text)}</p>
+        </section>`).join('')}
+      <section class="lesson-section">
+        <h3>5. Worked example</h3>
+        <div class="worked-example">
+          <div class="worked-row"><span>Given</span><strong>${escapeHtml(lesson.example.given)}</strong></div>
+          <div class="worked-row"><span>Calculation</span><strong>${escapeHtml(lesson.example.calculation)}</strong></div>
+          <div class="worked-row"><span>Answer</span><strong>${escapeHtml(lesson.example.answer)}</strong></div>
+          <p>${escapeHtml(lesson.example.interpretation)}</p>
+        </div>
+      </section>
+      <section class="lesson-section warning-section">
+        <h3>6. Always check units and directions</h3>
+        <p>${escapeHtml(lesson.warning)}</p>
+      </section>
+      <div class="lesson-actions">
+        <button class="lesson-action active" type="button" data-study-mode="flashcards">Flashcards</button>
+        <button class="lesson-action" type="button" data-study-mode="test">Take a test</button>
+      </div>
+      <section class="study-tool" id="studyTool" aria-live="polite"></section>`;
+    rebindL1StudyTools();
+    renderStudyTool('flashcards');
   });
 });
