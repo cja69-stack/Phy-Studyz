@@ -114,6 +114,12 @@ form label { display:grid; gap:8px; margin-top:18px; font-weight:700; } textarea
 .quantity-grid span { display:block; color:var(--muted); }
 .quantity-grid strong { display:block; margin:8px 0; font-family:Georgia,"Times New Roman",serif; font-size:28px; }
 .quantity-grid p { margin:0; }
+.key-points-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:14px; }
+.key-points-grid article { min-height:150px; border:1px solid #dce2d5; border-radius:8px; background:var(--surface); padding:14px; }
+.key-points-grid article > span { display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#e9c868; color:#17392f; font-size:12px; font-weight:800; }
+.key-points-grid article strong { display:block; margin:10px 0 6px; font-size:16px; }
+.key-points-grid article p { margin:0; font-size:14px; line-height:1.55; }
+@media(max-width:760px){ .key-points-grid{grid-template-columns:1fr;} }
 .worked-example { border:1px solid #dce2d5; border-left:4px solid #e9c868; border-radius:8px; background:var(--surface); padding:12px; overflow:visible; }
 .worked-row { min-height:48px; display:grid; grid-template-columns:110px minmax(0,1fr); align-items:center; gap:12px; border-bottom:1px solid #e3e7df; }
 .worked-row:last-of-type { border-bottom:0; }

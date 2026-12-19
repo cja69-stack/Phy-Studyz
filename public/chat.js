@@ -615,7 +615,35 @@ let flashcardChecked = false;
 
 function getActiveStudyData() {
   if (activeLesson === 'l1') return { flashcards: l1Flashcards, test: l1Test };
-  return { flashcards: lessonContent[activeLesson].flashcards, test: lessonContent[activeLesson].test };
+  const lesson = lessonContent[activeLesson];
+  const extraFlashcards = lesson.sections.slice(-2).map((section, index) => {
+    const distractors = lesson.sections
+      .filter(item => item.title !== section.title)
+      .slice(index, index + 2)
+      .map(item => item.title);
+    return {
+      front: `Which topic belongs in ${lesson.title}?`,
+      options: [section.title, ...distractors].slice(0, 3),
+      answer: 0
+    };
+  });
+  const sectionNames = lesson.sections.map(section => section.title);
+  const extraTests = [
+    {
+      question: `Which topic is part of ${lesson.title}?`,
+      options: [sectionNames[0], sectionNames[3] || sectionNames[1], 'Unrelated topic'],
+      answer: 0
+    },
+    {
+      question: 'What should be checked before finishing a worked example?',
+      options: ['Units and direction', 'The page color', 'Only the diagram'],
+      answer: 0
+    }
+  ];
+  return {
+    flashcards: [...lesson.flashcards, ...extraFlashcards],
+    test: [...lesson.test, ...extraTests]
+  };
 }
 
 function renderStudyTool(mode) {
@@ -783,8 +811,19 @@ document.querySelectorAll('.lesson-nav-item').forEach(button => {
           <h3>${index + 1}. ${escapeHtml(section.title)}</h3>
           <p>${escapeHtml(section.text)}</p>
         </section>`).join('')}
+      <section class="lesson-section key-points-section">
+        <h3>5. Key points to remember</h3>
+        <div class="key-points-grid">
+          ${lesson.sections.slice(0, 3).map((section, index) => `
+            <article>
+              <span>${index + 1}</span>
+              <strong>${escapeHtml(section.title)}</strong>
+              <p>${escapeHtml(section.text)}</p>
+            </article>`).join('')}
+        </div>
+      </section>
       <section class="lesson-section">
-        <h3>5. Worked example</h3>
+        <h3>6. Worked example</h3>
         <div class="worked-example">
           <div class="worked-row"><span>Given</span><strong>${escapeHtml(lesson.example.given)}</strong></div>
           <div class="worked-row"><span>Calculation</span><strong>${escapeHtml(lesson.example.calculation)}</strong></div>
@@ -793,7 +832,7 @@ document.querySelectorAll('.lesson-nav-item').forEach(button => {
         </div>
       </section>
       <section class="lesson-section warning-section">
-        <h3>6. Always check units and directions</h3>
+        <h3>7. Always check units and directions</h3>
         <p>${escapeHtml(lesson.warning)}</p>
       </section>
       <div class="lesson-actions">
