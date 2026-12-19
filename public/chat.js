@@ -1,8 +1,8 @@
 const CHATS_KEY = 'studyz.chats';
 const ACTIVE_KEY = 'studyz.activeChat';
 
-let chats = loadChats();
-let activeChatId = localStorage.getItem(ACTIVE_KEY);
+let chats = [];
+let activeChatId = null;
 
 const chatList = document.querySelector('#chatList');
 const messagesElement = document.querySelector('#messages');
@@ -16,8 +16,8 @@ const composer = document.querySelector('.composer');
 const chatMain = document.querySelector('#chatMain');
 let showingAbout = false;
 
-if (!chats.length) chats = [{ id: makeId(), title: 'L1 — Fundamental Quantities & Units', createdAt: Date.now(), updatedAt: Date.now(), messages: [] }];
-if (!chats.some(chat => chat.id === activeChatId)) activeChatId = chats[0].id;
+chats = [];
+activeChatId = null;
 
 function loadChats() {
   try {
@@ -120,8 +120,7 @@ function showAboutPage() {
   chatMain.querySelector('.chat-header').hidden = true;
   aboutView.hidden = false;
   welcomePanel.hidden = true;
-  messagesElement.hidden = true;
-  composer.hidden = true;
+  if (messagesElement) messagesElement.hidden = true;
 }
 
 function showChatPage() {
@@ -131,10 +130,10 @@ function showChatPage() {
   chatMain.hidden = false;
   chatMain.querySelector('.chat-header').hidden = false;
   aboutView.hidden = true;
-  welcomePanel.hidden = activeChat().messages.length > 0;
-  messagesElement.hidden = activeChat().messages.length === 0;
-  composer.hidden = false;
-  render();
+  welcomePanel.hidden = false;
+  if (messagesElement) messagesElement.hidden = true;
+  chatTitle.textContent = 'L1 — Fundamental Quantities & Units';
+  renderStudyTool('learn');
 }
 
 function titleFromMessage(message) {
