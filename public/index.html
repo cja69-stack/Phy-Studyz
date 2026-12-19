@@ -16,16 +16,16 @@
   <main class="app-shell">
     <aside class="sidebar">
       <nav aria-label="Main navigation">
-        <button class="nav-item active" data-view="deck" type="button">Cards</button>
+        <button class="nav-item active" data-view="about" type="button">About</button>
+        <button class="nav-item" data-view="deck" type="button">Cards</button>
         <button class="nav-item" data-view="study" type="button">Study</button>
         <button class="nav-item" data-view="stats" type="button">Stats</button>
-        <button class="nav-item" data-view="about" type="button">About</button>
       </nav>
       <button class="primary-button" id="newCardButton" type="button">+ New card</button>
     </aside>
 
     <section class="content">
-      <section class="view active" id="deckView">
+      <section class="view" id="deckView">
         <div class="view-heading">
           <div><p class="eyebrow">My library</p><h1>Study cards</h1></div>
           <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search cards"></label>
@@ -60,7 +60,7 @@
         </div>
       </section>
 
-      <section class="view" id="aboutView">
+      <section class="view active" id="aboutView">
         <p class="eyebrow">About Studyz</p>
         <h1>Turn study material into recall.</h1>
         <p class="about-lead">Studyz is a simple flashcard workspace for organizing information and practicing it through active recall.</p>
