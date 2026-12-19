@@ -5,10 +5,10 @@ A Physics 1 study-chat app built with plain HTML, CSS, JavaScript, Node.js, and 
 ## Features
 
 - Create saved Physics 1 study chats
-- Practice kinematics, Newton's laws, energy, momentum, and rotation
-- Mark cards as mastered
-- Track reviews and study streaks
-- Persist cards and preferences in browser localStorage
+- Practice kinematics, Newton's laws, work and energy, momentum, rotation, and oscillations
+- Switch between six Physics 1 unit tabs with separate equations and examples
+- Save and reopen Physics 1 study chats
+- Persist chats and preferences in browser localStorage
 - Validate chat submissions through an Express route
 
 ## Run locally

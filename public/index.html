@@ -46,14 +46,19 @@
           </div>
         </section>
         <div class="welcome" id="welcomePanel">
-          <span class="welcome-mark">S</span>
-          <h2>What Physics 1 topic are you studying?</h2>
-          <p>Ask about a mechanics topic, paste notes, or prepare for a problem set. Your study chat will be saved here.</p>
-          <div class="prompt-grid">
-            <button type="button" data-prompt="Create a study guide for kinematics: displacement, velocity, and acceleration">Create a kinematics guide</button>
-            <button type="button" data-prompt="Turn Newton's laws into practice questions and answers:">Practice Newton's laws</button>
-            <button type="button" data-prompt="Make a 30-minute Physics 1 review plan for my exam">Make a Physics 1 study plan</button>
+          <span class="welcome-mark">P1</span>
+          <p class="eyebrow">Physics 1 units</p>
+          <h2>Choose a unit to review.</h2>
+          <p>Open a tab for definitions, equations, worked examples, and active-review prompts.</p>
+          <div class="topic-tabs" role="tablist" aria-label="Physics 1 units">
+            <button class="topic-tab active" type="button" role="tab" data-topic="kinematics">Kinematics</button>
+            <button class="topic-tab" type="button" role="tab" data-topic="forces">Forces</button>
+            <button class="topic-tab" type="button" role="tab" data-topic="energy">Work &amp; Energy</button>
+            <button class="topic-tab" type="button" role="tab" data-topic="momentum">Momentum</button>
+            <button class="topic-tab" type="button" role="tab" data-topic="rotation">Rotation</button>
+            <button class="topic-tab" type="button" role="tab" data-topic="oscillations">Waves &amp; SHM</button>
           </div>
+          <section class="topic-detail" id="topicDetail" aria-live="polite"></section>
         </div>
         <div class="messages" id="messages" aria-live="polite"></div>
       </div>

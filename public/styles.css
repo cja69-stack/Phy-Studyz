@@ -87,6 +87,23 @@ form label { display:grid; gap:8px; margin-top:18px; font-weight:700; } textarea
 .prompt-grid { width:min(720px,100%); display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:28px; }
 .prompt-grid button { min-height:92px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); padding:14px; text-align:left; line-height:1.4; }
 .prompt-grid button:hover { border-color:#9cafa4; }
+.topic-tabs { width:min(820px,100%); display:flex; flex-wrap:wrap; gap:8px; margin:26px 0 14px; }
+.topic-tab { min-height:42px; border:1px solid #cfd8cb; border-radius:6px; background:var(--surface); color:var(--ink); padding:8px 12px; font-weight:750; }
+.topic-tab.active { border-color:#17392f; background:#17392f; color:#fff; }
+.topic-detail { width:min(820px,100%); }
+.topic-card { border:1px solid #dce2d5; border-radius:8px; background:var(--surface); overflow:hidden; }
+.topic-card-heading { border-bottom:1px solid #e3e7df; padding:18px 20px; }
+.topic-card-heading p { margin:0; color:var(--muted); line-height:1.55; }
+.topic-columns { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:0; }
+.topic-columns > div { min-width:0; padding:18px 20px; }
+.topic-columns > div + div { border-left:1px solid #e3e7df; }
+.topic-columns h3, .topic-review h3 { margin:0 0 12px; font-size:15px; }
+.topic-columns ul { margin:0; padding:0; list-style:none; display:grid; gap:8px; }
+.topic-columns li { font-family:Georgia,"Times New Roman",serif; font-size:17px; font-weight:700; }
+.topic-columns p { margin:0; line-height:1.6; color:var(--muted); }
+.topic-review { border-top:1px solid #e3e7df; padding:18px 20px 20px; }
+.topic-review ol { margin:0; padding-left:20px; display:grid; gap:8px; color:var(--muted); }
+.topic-review li { line-height:1.5; }
 .messages { width:min(760px,calc(100% - 40px)); margin:0 auto; padding:28px 0 120px; }
 .message { display:grid; grid-template-columns:38px minmax(0,1fr); gap:14px; padding:18px 0; }
 .message-avatar { width:34px; height:34px; display:grid; place-items:center; border-radius:7px; background:var(--green-soft); color:var(--green); font-size:12px; font-weight:800; }
@@ -162,4 +179,5 @@ body.dark .chat-main, body.dark .composer { background:var(--surface); }
 .about-workflow li { border-left:0; border-top:2px solid #cddacb; }
 body.dark .chat-sidebar { background:#17392f; }
 body.dark .chat-main, body.dark .chat-header, body.dark .composer, body.dark .about-page { background:#202822; }
+@media(max-width:760px) { .topic-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;} .topic-tab{width:100%;padding:8px 6px;font-size:13px;} .topic-columns{grid-template-columns:1fr;} .topic-columns>div+div{border-left:0;border-top:1px solid #e3e7df;} .welcome{padding:28px 16px 110px;} }
 @media(max-width:760px) { .chat-app{grid-template-columns:1fr;} .chat-app.about-app{grid-template-columns:1fr;} .about-page{inset:0 0 0 0;} .chat-sidebar{position:fixed;z-index:20;top:0;bottom:0;left:0;width:min(280px,86vw);transform:translateX(-100%);transition:transform .18s ease;} .chat-sidebar.open{transform:translateX(0);} .chat-main{grid-template-rows:64px minmax(0,1fr) auto;} .mobile-menu{display:block;} .chat-header h1{max-width:45vw;} .prompt-grid{grid-template-columns:1fr;} .prompt-grid button{min-height:64px;} .messages{width:calc(100% - 28px);} .composer{width:calc(100% - 28px);} }

@@ -23,7 +23,11 @@ function loadChats() {
   try {
     const saved = JSON.parse(localStorage.getItem(CHATS_KEY));
     if (!Array.isArray(saved)) return [];
-    return saved.map(chat => ({
+    const physicsChats = saved.filter(chat => {
+      const chatText = JSON.stringify(chat).toLowerCase();
+      return !chatText.includes('biology') && !chatText.includes('cell') && !chatText.includes('organelles');
+    });
+    return physicsChats.map(chat => ({
       ...chat,
       title: chat.title === 'New study chat' || /biology|cell/i.test(chat.title)
         ? 'Physics 1 study chat'
@@ -238,12 +242,74 @@ document.querySelector('#themeButton').addEventListener('click', () => {
   localStorage.setItem('studyz.theme', document.body.classList.contains('dark') ? 'dark' : 'light');
 });
 
-document.querySelectorAll('[data-prompt]').forEach(button => {
+const topicContent = {
+  kinematics: {
+    title: 'Kinematics',
+    summary: 'Describes motion using position, displacement, velocity, acceleration, and time.',
+    equations: ['x = x₀ + v₀t + ½at²', 'v = v₀ + at', 'v² = v₀² + 2aΔx'],
+    example: 'A cyclist accelerates from rest at 2 m/s² for 6 s. After 6 s, the speed is v = 0 + (2)(6) = 12 m/s.',
+    questions: ['What changes when velocity is negative?', 'How can a position-time graph reveal acceleration?', 'What does the area under a velocity-time graph represent?']
+  },
+  forces: {
+    title: 'Forces and Newton’s Laws',
+    summary: 'Studies how forces produce acceleration and explain interactions between objects.',
+    equations: ['ΣF = ma', 'F_f ≤ μN', 'F_g = mg'],
+    example: 'A 5 kg box rests on a horizontal surface. With no applied horizontal force, its acceleration remains zero because the net force is zero.',
+    questions: ['Why is mass not the same as weight?', 'How do Newton’s third-law pairs act on different objects?', 'What force supplies centripetal acceleration?']
+  },
+  energy: {
+    title: 'Work and Energy',
+    summary: 'Tracks transfer and conservation of energy through work, potential energy, and kinetic energy.',
+    equations: ['W = Fd cos θ', 'KE = ½mv²', 'PE_g = mgh', 'ME₀ = ME_f'],
+    example: 'A 2 kg object falls 3 m. Ignoring resistance, its final speed satisfies ½mv² = mgh, giving v = √(2gh) ≈ 7.67 m/s.',
+    questions: ['When does friction change mechanical energy?', 'What does negative work indicate?', 'Why is a force perpendicular to motion doing no work?']
+  },
+  momentum: {
+    title: 'Momentum and Collisions',
+    summary: 'Connects mass and velocity to impulse, collision behavior, and conserved linear momentum.',
+    equations: ['p = mv', 'J = Δp = FΔt', 'Σp₀ = Σp_f'],
+    example: 'A 0.2 kg puck moving at 4 m/s collides with a stationary 0.6 kg puck. Total momentum before collision is 0.8 kg·m/s.',
+    questions: ['How does momentum conservation differ from kinetic-energy conservation?', 'Why does a longer impact time reduce average force?', 'What quantity identifies an elastic collision?']
+  },
+  rotation: {
+    title: 'Rotation',
+    summary: 'Uses angular position, velocity, acceleration, torque, and moment of inertia to describe rigid-body motion.',
+    equations: ['τ = rF sin θ', 'Στ = Iα', 'KE_rot = ½Iω²', 'L = Iω'],
+    example: 'A 20 cm wrench receives a 30 N force perpendicular to the handle. The torque is τ = (0.20)(30) = 6 N·m.',
+    questions: ['Why does a larger moment of inertia resist angular acceleration?', 'How do linear and angular quantities correspond?', 'What remains conserved if net external torque is zero?']
+  },
+  oscillations: {
+    title: 'Waves and Simple Harmonic Motion',
+    summary: 'Examines repeated motion and wave behavior using period, frequency, amplitude, and restoring forces.',
+    equations: ['T = 1/f', 'v = fλ', 'T_s = 2π√(m/k)', 'T_p = 2π√(L/g)'],
+    example: 'A spring with k = 50 N/m and a 2 kg mass has period T = 2π√(2/50) ≈ 1.26 s.',
+    questions: ['How are frequency and period related?', 'What changes a pendulum period: mass or length?', 'Why does amplitude not affect ideal spring period?']
+  }
+};
+
+function renderTopic(topicKey) {
+  const topic = topicContent[topicKey];
+  const detail = document.querySelector('#topicDetail');
+  detail.innerHTML = `
+    <article class="topic-card">
+      <div class="topic-card-heading"><p>${escapeHtml(topic.summary)}</p></div>
+      <div class="topic-columns">
+        <div><h3>Core equations</h3><ul>${topic.equations.map(equation => `<li>${escapeHtml(equation)}</li>`).join('')}</ul></div>
+        <div><h3>Different-angle example</h3><p>${escapeHtml(topic.example)}</p></div>
+      </div>
+      <div class="topic-review"><h3>Review prompts</h3><ol>${topic.questions.map(question => `<li>${escapeHtml(question)}</li>`).join('')}</ol></div>
+    </article>`;
+}
+
+document.querySelectorAll('.topic-tab').forEach(button => {
   button.addEventListener('click', () => {
-    messageInput.value = button.dataset.prompt;
-    messageInput.focus();
+    document.querySelectorAll('.topic-tab').forEach(tab => tab.classList.remove('active'));
+    button.classList.add('active');
+    renderTopic(button.dataset.topic);
   });
 });
+
+renderTopic('kinematics');
 
 messageInput.addEventListener('input', () => {
   messageInput.style.height = 'auto';
