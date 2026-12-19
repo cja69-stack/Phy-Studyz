@@ -64,6 +64,12 @@ form label { display:grid; gap:8px; margin-top:18px; font-weight:700; } textarea
 .chat-sidebar { height:100vh; display:flex; flex-direction:column; gap:12px; padding:18px 14px; background:#202a25; color:#edf3ee; border-right:1px solid #33443b; }
 .sidebar-brand { height:44px; display:flex; align-items:center; gap:10px; padding:0 6px; }
 .brand-mark { width:34px; height:34px; display:grid; place-items:center; border-radius:8px; background:#6ba68d; color:#102018; }
+.sidebar-toggle { margin-left:auto; width:32px; height:32px; border:1px solid #4b6257; border-radius:6px; background:transparent; color:#edf3ee; font-size:22px; }
+.desktop-sidebar-toggle { display:none; width:40px; height:40px; border:1px solid var(--line); border-radius:7px; background:var(--surface); color:var(--ink); font-size:22px; }
+.chat-app.sidebar-collapsed { grid-template-columns:0 minmax(0,1fr); }
+.chat-app.sidebar-collapsed .chat-sidebar { overflow:hidden; padding-left:0; padding-right:0; }
+.chat-app.sidebar-collapsed .chat-header { justify-content:flex-start; gap:10px; }
+.chat-app.sidebar-collapsed .desktop-sidebar-toggle { display:block; }
 .new-chat-button { width:100%; min-height:48px; border:1px solid #43554b; border-radius:8px; background:transparent; color:#edf3ee; text-align:left; padding:0 12px; display:flex; align-items:center; gap:10px; }
 .new-chat-button:hover { background:#2a3831; }
 .session-heading { margin-top:8px; padding:8px 6px 4px; display:flex; justify-content:space-between; align-items:center; color:#9fb0a7; font-size:12px; text-transform:uppercase; font-weight:800; }
@@ -115,6 +121,12 @@ form label { display:grid; gap:8px; margin-top:18px; font-weight:700; } textarea
 .worked-row strong { min-width:0; overflow-wrap:anywhere; font-family:Georgia,"Times New Roman",serif; font-size:18px; }
 .worked-example p { margin:12px 0 0; padding-top:10px; border-top:1px solid #e3e7df; }
 .warning-section { background:#fffaf0; border:1px solid #eadbb1; border-radius:8px; padding:18px; }
+.unit-check { margin-top:14px; border:1px solid #dce2d5; border-radius:8px; background:var(--surface); overflow:hidden; }
+.unit-check-row { min-height:48px; display:grid; grid-template-columns:minmax(150px,.8fr) minmax(0,1.2fr); align-items:center; gap:12px; padding:8px 12px; border-bottom:1px solid #e3e7df; }
+.unit-check-row:last-child { border-bottom:0; }
+.unit-check-row span { color:var(--muted); font-size:13px; font-weight:800; }
+.unit-check-row strong { min-width:0; overflow-wrap:anywhere; font-family:Georgia,"Times New Roman",serif; }
+.unit-checklist { margin:14px 0 0; padding-left:20px; display:grid; gap:7px; color:var(--muted); line-height:1.55; }
 .lesson-actions { display:flex; gap:8px; margin-top:8px; }
 .lesson-action { min-height:42px; border:1px solid #cfd8cb; border-radius:6px; background:var(--surface); color:var(--ink); padding:8px 14px; }
 .lesson-action.active { background:#17392f; color:#fff; }
@@ -124,6 +136,13 @@ form label { display:grid; gap:8px; margin-top:18px; font-weight:700; } textarea
 .tool-count { color:var(--muted); font-size:13px; }
 .study-tool-actions { display:flex; justify-content:center; gap:8px; }
 .study-tool-actions button, .test-study button { min-height:40px; border:1px solid #17392f; border-radius:6px; background:var(--surface); color:#17392f; padding:8px 12px; }
+.flashcard-options { display:grid; gap:8px; margin:12px 0; }
+.flashcard-options label { display:flex; align-items:flex-start; gap:8px; min-height:42px; border:1px solid #dce2d5; border-radius:6px; background:var(--surface); padding:10px 12px; cursor:pointer; }
+.flashcard-feedback.correct, .test-result.correct { color:#216b4d; }
+.flashcard-feedback.incorrect, .test-result.incorrect { color:#a74440; }
+.test-study fieldset.correct-answer { border:1px solid #216b4d; border-radius:6px; padding:10px 12px; }
+.test-study fieldset.wrong-answer { border:1px solid #a74440; border-radius:6px; padding:10px 12px; }
+.test-submit-row { display:flex; align-items:center; gap:12px; }
 .test-study fieldset { border:0; border-top:1px solid #e3e7df; margin:12px 0 0; padding:14px 0; }
 .test-study legend { font-weight:700; }
 .test-study label { display:block; margin-top:8px; }
@@ -221,4 +240,4 @@ body.dark .chat-main, body.dark .composer { background:var(--surface); }
 body.dark .chat-sidebar { background:#17392f; }
 body.dark .chat-main, body.dark .chat-header, body.dark .composer, body.dark .about-page { background:#202822; }
 @media(max-width:760px) { .topic-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;} .topic-tab{width:100%;padding:8px 6px;font-size:13px;} .topic-columns{grid-template-columns:1fr;} .topic-columns>div+div{border-left:0;border-top:1px solid #e3e7df;} .welcome{padding:28px 16px 110px;} }
-@media(max-width:760px) { .chat-app{grid-template-columns:1fr;} .chat-app.about-app{grid-template-columns:1fr;} .about-page{inset:0 0 0 0;} .chat-sidebar{position:fixed;z-index:20;top:0;bottom:0;left:0;width:min(280px,86vw);transform:translateX(-100%);transition:transform .18s ease;} .chat-sidebar.open{transform:translateX(0);} .chat-main{grid-template-rows:64px minmax(0,1fr) auto;} .mobile-menu{display:block;} .chat-header h1{max-width:45vw;} .prompt-grid{grid-template-columns:1fr;} .prompt-grid button{min-height:64px;} .messages{width:calc(100% - 28px);} .composer{width:calc(100% - 28px);} }
+@media(max-width:760px) { .chat-app{grid-template-columns:1fr;} .chat-app.sidebar-collapsed{grid-template-columns:1fr;} .chat-app.sidebar-collapsed .chat-sidebar{overflow:visible;padding:18px 14px;} .chat-app.about-app{grid-template-columns:1fr;} .about-page{inset:0 0 0 0;} .chat-sidebar{position:fixed;z-index:20;top:0;bottom:0;left:0;width:min(280px,86vw);transform:translateX(-100%);transition:transform .18s ease;} .chat-sidebar.open{transform:translateX(0);} .chat-main{grid-template-rows:64px minmax(0,1fr) auto;} .mobile-menu{display:block;} .desktop-sidebar-toggle{display:none;} .chat-app.sidebar-collapsed .desktop-sidebar-toggle{display:none;} .chat-header h1{max-width:45vw;} .prompt-grid{grid-template-columns:1fr;} .prompt-grid button{min-height:64px;} .messages{width:calc(100% - 28px);} .composer{width:calc(100% - 28px);} .unit-check-row{grid-template-columns:1fr;gap:4px;padding:10px 12px;} }

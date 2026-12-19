@@ -211,17 +211,24 @@ chatList.addEventListener('click', event => {
 document.querySelector('#aboutButton').addEventListener('click', showAboutPage);
 
 document.querySelector('#mobileMenuButton').addEventListener('click', () => sidebar.classList.toggle('open'));
+document.querySelector('#sidebarCloseButton').addEventListener('click', () => {
+  if (window.matchMedia('(max-width: 760px)').matches) sidebar.classList.remove('open');
+  else document.querySelector('.chat-app').classList.add('sidebar-collapsed');
+});
+document.querySelector('#sidebarOpenButton').addEventListener('click', () => {
+  document.querySelector('.chat-app').classList.remove('sidebar-collapsed');
+});
 document.querySelector('#themeButton').addEventListener('click', () => {
   document.body.classList.toggle('dark');
   localStorage.setItem('studyz.theme', document.body.classList.contains('dark') ? 'dark' : 'light');
 });
 
 const l1Flashcards = [
-  { front: 'What are the three fundamental quantities emphasized in this lesson?', back: 'Length, mass, and time.' },
-  { front: 'Which SI unit measures length?', back: 'Meter (m).' },
-  { front: 'How is average speed calculated?', back: 'Average speed = distance ÷ time.' },
-  { front: 'Why can unit mismatches create serious errors?', back: 'The same numeric magnitude can represent different physical quantities when units do not match.' },
-  { front: 'What unit is commonly used for force instead of pounds?', back: 'Newton (N).' }
+  { front: 'What are the three fundamental quantities emphasized in this lesson?', options: ['Length, mass, and time', 'Speed, force, and energy', 'Area, volume, and density'], answer: 0 },
+  { front: 'Which SI unit measures length?', options: ['Second (s)', 'Meter (m)', 'Kilogram (kg)'], answer: 1 },
+  { front: 'How is average speed calculated?', options: ['Time ÷ distance', 'Distance ÷ time', 'Mass ÷ volume'], answer: 1 },
+  { front: 'What is the correct SI unit for speed?', options: ['m/s', 'kg', 'N'], answer: 0 },
+  { front: 'Which unit is used for force?', options: ['Newton (N)', 'Meter (m)', 'Second (s)'], answer: 0 }
 ];
 
 const l1Test = [
@@ -291,8 +298,7 @@ function renderTopic(topicKey) {
 }
 
 let currentFlashcard = 0;
-let flashcardVisible = false;
-let testAnswers = [];
+let flashcardChecked = false;
 
 function renderStudyTool(mode) {
   const tool = document.querySelector('#studyTool');
@@ -303,9 +309,13 @@ function renderStudyTool(mode) {
     tool.innerHTML = `
       <article class="flashcard-study">
         <p class="tool-count">Card ${currentFlashcard + 1} of ${l1Flashcards.length}</p>
-        <h3>${flashcardVisible ? escapeHtml(card.back) : escapeHtml(card.front)}</h3>
+        <h3>${escapeHtml(card.front)}</h3>
+        <div class="flashcard-options">
+          ${card.options.map((option, optionIndex) => `<label><input type="radio" name="flashcard-choice" value="${optionIndex}"> ${escapeHtml(option)}</label>`).join('')}
+        </div>
+        <p class="flashcard-feedback" id="flashcardFeedback" aria-live="polite"></p>
         <div class="study-tool-actions">
-          <button type="button" data-flashcard-action="flip">${flashcardVisible ? 'Show question' : 'Show answer'}</button>
+          <button type="button" data-flashcard-action="check">Check answer</button>
           <button type="button" data-flashcard-action="next">Next card</button>
         </div>
       </article>`;
@@ -351,21 +361,46 @@ document.querySelectorAll('[data-study-mode]').forEach(button => {
 document.querySelector('#studyTool')?.addEventListener('click', event => {
   const flashcardButton = event.target.closest('[data-flashcard-action]');
   if (flashcardButton) {
-    if (flashcardButton.dataset.flashcardAction === 'flip') flashcardVisible = !flashcardVisible;
+    if (flashcardButton.dataset.flashcardAction === 'check') {
+      const selected = document.querySelector('input[name="flashcard-choice"]:checked');
+      const feedback = document.querySelector('#flashcardFeedback');
+      if (!selected) {
+        feedback.textContent = 'Choose an answer before checking.';
+        feedback.className = 'flashcard-feedback incorrect';
+      } else {
+        const card = l1Flashcards[currentFlashcard];
+        const isCorrect = Number(selected.value) === card.answer;
+        feedback.textContent = isCorrect ? 'Correct.' : `Incorrect. The correct answer is: ${card.options[card.answer]}`;
+        feedback.className = `flashcard-feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+      }
+    }
     if (flashcardButton.dataset.flashcardAction === 'next') {
       currentFlashcard = (currentFlashcard + 1) % l1Flashcards.length;
-      flashcardVisible = false;
+      renderStudyTool('flashcards');
     }
-    renderStudyTool('flashcards');
   }
 
   if (event.target.closest('[data-test-action]')) {
     let score = 0;
+    let unanswered = 0;
     l1Test.forEach((item, questionIndex) => {
       const selected = document.querySelector(`input[name="l1-q${questionIndex}"]:checked`);
-      if (selected && Number(selected.value) === item.answer) score += 1;
+      const fieldset = document.querySelectorAll('.test-study fieldset')[questionIndex];
+      fieldset.classList.remove('correct-answer', 'wrong-answer');
+      if (!selected) {
+        unanswered += 1;
+        fieldset.classList.add('wrong-answer');
+      } else if (Number(selected.value) === item.answer) {
+        score += 1;
+        fieldset.classList.add('correct-answer');
+      } else {
+        fieldset.classList.add('wrong-answer');
+      }
     });
-    document.querySelector('#testResult').textContent = `Score: ${score} / ${l1Test.length}`;
+    const percent = Math.round((score / l1Test.length) * 100);
+    const result = document.querySelector('#testResult');
+    result.textContent = `Grade: ${percent}% — ${score} correct out of ${l1Test.length}${unanswered ? ` (${unanswered} unanswered)` : ''}`;
+    result.className = `test-result ${percent >= 70 ? 'correct' : 'incorrect'}`;
   }
 });
 

@@ -10,7 +10,7 @@
 <body>
   <main class="chat-app">
     <aside class="chat-sidebar">
-      <div class="sidebar-brand"><span class="brand-mark">PS</span><strong>Phy Studez</strong></div>
+      <div class="sidebar-brand"><span class="brand-mark">PS</span><strong>Phy Studez</strong><button class="sidebar-toggle" id="sidebarCloseButton" type="button" aria-label="Close sidebar">‹</button></div>
       <nav class="chat-list lesson-nav" id="chatList" aria-label="Physics 1 lecture sections">
         <button class="lesson-nav-item active" type="button" data-lesson="l1"><span>1</span><span>Fundamental Quantities & Units</span></button>
         <button class="lesson-nav-item" type="button" data-lesson="l2"><span>2</span><span>Motion in One Dimension</span></button>
@@ -23,7 +23,8 @@
 
     <section class="chat-main" id="chatMain">
       <header class="chat-header">
-        <button class="mobile-menu" id="mobileMenuButton" type="button" aria-label="Open chats">☰</button>
+        <button class="mobile-menu" id="mobileMenuButton" type="button" aria-label="Open sidebar">☰</button>
+        <button class="desktop-sidebar-toggle" id="sidebarOpenButton" type="button" aria-label="Open sidebar">›</button>
         <h1 id="chatTitle">1 — Fundamental Quantities &amp; Units</h1>
         <button class="icon-button" id="themeButton" type="button" aria-label="Toggle theme">◐</button>
       </header>
@@ -90,7 +91,17 @@
 
           <section class="lesson-section warning-section">
             <h3>5. Always check units</h3>
-            <p>Each answer should include the correct unit. For example, a distance should use meters, and a time should use seconds. Before finishing a problem, check that the unit matches the quantity you found.</p>
+            <p>Before you finish a problem, verify that the units describe the quantity you found and make sense together.</p>
+            <div class="unit-check">
+              <div class="unit-check-row"><span>1. Identify the quantity</span><strong>Speed → m/s</strong></div>
+              <div class="unit-check-row"><span>2. Cancel the units</span><strong>m ÷ s = m/s</strong></div>
+              <div class="unit-check-row"><span>3. Test the result</span><strong>Does the answer have m/s? Yes.</strong></div>
+            </div>
+            <ul class="unit-checklist">
+              <li>Use SI units unless the problem says otherwise.</li>
+              <li>Include the unit after every final number.</li>
+              <li>Convert units before combining measurements.</li>
+            </ul>
           </section>
 
           <div class="lesson-actions">
