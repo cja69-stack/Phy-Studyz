@@ -105,8 +105,8 @@ form label { display:grid; gap:8px; margin-top:18px; font-weight:700; } textarea
 .lesson-section h3 { margin:0 0 10px; font-size:20px; }
 .lesson-section p { max-width:760px; color:var(--muted); line-height:1.7; }
 .equation-display { min-height:96px; display:flex; align-items:center; justify-content:center; gap:14px; margin-top:16px; border:1px solid #dce2d5; border-radius:8px; background:var(--surface); font-family:"Segoe UI",sans-serif; }
-.formula-grid { display:grid; gap:10px; }
-.formula-grid .equation-display { margin-top:0; }
+.lesson-formula { margin:18px 0 0; min-height:112px; }
+.lesson-formula span:first-child { min-width:170px; text-align:right; }
 .equation-display strong { font-size:24px; font-family:"Segoe UI",sans-serif; }
 .equation-display span:last-child { display:grid; grid-template-columns:1fr; text-align:center; font-size:24px; }
 .equation-display i { border-bottom:2px solid var(--ink); font-style:normal; padding:0 8px 4px; }
