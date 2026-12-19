@@ -134,7 +134,7 @@ function showChatPage() {
   welcomePanel.hidden = false;
   if (messagesElement) messagesElement.hidden = true;
   chatTitle.textContent = '1 — Fundamental Quantities & Units';
-  renderStudyTool('learn');
+  renderStudyTool('flashcards');
 }
 
 function titleFromMessage(message) {
@@ -331,12 +331,6 @@ function renderStudyTool(mode) {
         <button type="button" data-test-action="submit">Submit test</button>
         <p class="test-result" id="testResult"></p>
       </article>`;
-  } else {
-    tool.innerHTML = `
-      <article class="learn-summary">
-        <h3>Study checkpoint</h3>
-        <p>Describe in your own words why a measurement needs both a number and a unit. Then explain why <strong>distance ÷ time</strong> creates a derived unit.</p>
-      </article>`;
   }
 }
 
@@ -404,14 +398,14 @@ document.querySelector('#studyTool')?.addEventListener('click', event => {
   }
 });
 
-renderStudyTool('learn');
+renderStudyTool('flashcards');
 
 if (localStorage.getItem('studyz.theme') === 'dark') document.body.classList.add('dark');
 welcomePanel.hidden = false;
 if (messagesElement) messagesElement.hidden = true;
 chatMain.querySelector('.chat-header').hidden = false;
 chatTitle.textContent = '1 — Fundamental Quantities & Units';
-renderStudyTool('learn');
+renderStudyTool('flashcards');
 
 document.querySelectorAll('.lesson-nav-item').forEach(button => {
   button.addEventListener('click', () => {
