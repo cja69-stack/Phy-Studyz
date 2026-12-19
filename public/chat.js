@@ -133,7 +133,7 @@ function showChatPage() {
   aboutView.hidden = true;
   welcomePanel.hidden = false;
   if (messagesElement) messagesElement.hidden = true;
-  chatTitle.textContent = '1 — Fundamental Quantities & Units';
+  chatTitle.textContent = '1 — Basic Quantities and SI Units';
   renderStudyTool('flashcards');
 }
 
@@ -242,7 +242,7 @@ let activeLesson = 'l1';
 
 const lessonContent = {
   l2: {
-    title: 'Motion in One Dimension', eyebrow: 'Section 2 · Kinematics',
+    title: 'Moving in a Straight Line', eyebrow: 'Section 2 · Kinematics',
     intro: 'Motion in one dimension describes how position changes along a straight line. Direction is represented with positive and negative signs.',
     sections: [
       { title: 'Position and displacement', text: 'Position tells where an object is. Displacement is the change in position: Δx = x − x₀.' },
@@ -264,7 +264,7 @@ const lessonContent = {
     ]
   },
   l3: {
-    title: 'Vectors and Two-Dimensional Motion', eyebrow: 'Section 3 · Vector Analysis',
+    title: 'Vectors and 2D Motion', eyebrow: 'Section 3 · Vector Analysis',
     intro: 'Vectors have both magnitude and direction. In Physics 1, vectors are commonly broken into horizontal and vertical components.',
     sections: [
       { title: 'Magnitude and direction', text: 'Magnitude is the size of a vector. Direction identifies where the vector points.' },
@@ -286,7 +286,7 @@ const lessonContent = {
     ]
   },
   l4: {
-    title: 'The Laws of Motion', eyebrow: 'Section 4 · Newtonian Mechanics',
+    title: 'Newton’s Motion Laws', eyebrow: 'Section 4 · Newtonian Mechanics',
     intro: 'Newton’s laws describe how forces change motion. They connect force, mass, acceleration, and interactions between objects.',
     sections: [
       { title: 'Newton’s first law', text: 'An object maintains constant velocity unless a net external force acts on it.' },
@@ -308,7 +308,7 @@ const lessonContent = {
     ]
   },
   l5: {
-    title: 'Forces and Newton’s Laws', eyebrow: 'Section 5 · Forces',
+    title: 'Forces in Action', eyebrow: 'Section 5 · Forces',
     intro: 'Newton’s laws connect forces, mass, and acceleration. Free-body diagrams help show every force acting on one object.',
     sections: [
       { title: 'First law', text: 'An object maintains constant velocity unless acted on by a nonzero net force.' },
@@ -330,7 +330,7 @@ const lessonContent = {
     ]
   },
   l6: {
-    title: 'Applications of Newton’s Laws', eyebrow: 'Section 6 · Forces',
+    title: 'Solving with Newton’s Laws', eyebrow: 'Section 6 · Forces',
     intro: 'Force applications combine free-body diagrams, vector components, and Newton’s second law to solve motion problems.',
     sections: [
       { title: 'Contact forces', text: 'Identify normal, friction, tension, and applied forces acting on the chosen object.' },
@@ -352,7 +352,7 @@ const lessonContent = {
     ]
   },
   l7: {
-    title: 'Circular Motion', eyebrow: 'Section 7 · Rotational Kinematics',
+    title: 'Motion Around a Circle', eyebrow: 'Section 7 · Circular Kinematics',
     intro: 'Circular motion describes objects moving along curved paths. A net inward acceleration changes the direction of velocity.',
     sections: [
       { title: 'Period and frequency', text: 'Period is time for one revolution; frequency is revolutions per unit time.' },
@@ -374,7 +374,7 @@ const lessonContent = {
     ]
   },
   l8: {
-    title: 'Energy', eyebrow: 'Section 8 · Work and Energy',
+    title: 'Work and Energy Basics', eyebrow: 'Section 8 · Work and Energy',
     intro: 'Energy describes the ability to produce change. Work transfers energy through a force acting through displacement.',
     sections: [
       { title: 'Work', text: 'Work is force times displacement in the force direction: W = Fd cos θ.' },
@@ -396,7 +396,7 @@ const lessonContent = {
     ]
   },
   l9: {
-    title: 'Potential Energy, Mechanical Energy, and Power', eyebrow: 'Section 9 · Energy Conservation',
+    title: 'Stored and Mechanical Energy', eyebrow: 'Section 9 · Energy Conservation',
     intro: 'Potential energy is stored energy associated with position or configuration. Mechanical energy conservation applies when nonconservative work is zero.',
     sections: [
       { title: 'Gravitational potential energy', text: 'Near Earth, gravitational potential energy is PE = mgh.' },
@@ -418,7 +418,7 @@ const lessonContent = {
     ]
   },
   l10: {
-    title: 'Momentum and Impulse', eyebrow: 'Section 10 · Linear Momentum',
+    title: 'Momentum and Changing Motion', eyebrow: 'Section 10 · Linear Momentum',
     intro: 'Momentum describes motion for an object or system and connects force to the change in motion.',
     sections: [
       { title: 'Momentum', text: 'Linear momentum is p = mv and is a vector quantity.' },
@@ -440,7 +440,7 @@ const lessonContent = {
     ]
   },
   l11: {
-    title: 'Conservation of Momentum', eyebrow: 'Section 11 · Collisions',
+    title: 'Momentum Before and After', eyebrow: 'Section 11 · Collisions',
     intro: 'Total momentum is conserved during collisions when the external impulse on the system is negligible.',
     sections: [
       { title: 'System choice', text: 'Choose objects together as a system before applying momentum conservation.' },
@@ -462,7 +462,7 @@ const lessonContent = {
     ]
   },
   l12: {
-    title: 'Rotational Motion I', eyebrow: 'Section 12 · Angular Kinematics',
+    title: 'Spinning: Kinematics', eyebrow: 'Section 12 · Angular Kinematics',
     intro: 'Rotational motion uses angular position, velocity, and acceleration instead of linear position and velocity.',
     sections: [
       { title: 'Angular quantities', text: 'Angular position uses radians, angular velocity uses rad/s, and angular acceleration uses rad/s².' },
@@ -484,7 +484,7 @@ const lessonContent = {
     ]
   },
   l13: {
-    title: 'Rotational Dynamics II', eyebrow: 'Section 13 · Torque and Inertia',
+    title: 'Torque and Rotation', eyebrow: 'Section 13 · Torque and Inertia',
     intro: 'Rotational dynamics explains how torque creates angular acceleration in relation to moment of inertia.',
     sections: [
       { title: 'Torque', text: 'Torque is τ = rF sin θ and measures a force’s ability to cause rotation.' },
@@ -506,7 +506,7 @@ const lessonContent = {
     ]
   },
   l14: {
-    title: 'Static Equilibrium', eyebrow: 'Section 14 · Balance',
+    title: 'Balance and Equilibrium', eyebrow: 'Section 14 · Balance',
     intro: 'A system in static equilibrium has no linear acceleration and no angular acceleration.',
     sections: [
       { title: 'Force balance', text: 'Sum of forces in every direction is zero: ΣF_x = 0 and ΣF_y = 0.' },
@@ -528,7 +528,7 @@ const lessonContent = {
     ]
   },
   l15: {
-    title: 'The Law of Gravity', eyebrow: 'Section 15 · Gravitation',
+    title: 'Gravity and Orbits', eyebrow: 'Section 15 · Gravitation',
     intro: 'Newton’s law of gravity describes the attractive force between masses and explains weight and orbital motion.',
     sections: [
       { title: 'Newton’s law of gravitation', text: 'F = Gm₁m₂/r², where r is the center-to-center distance.' },
@@ -726,7 +726,7 @@ if (localStorage.getItem('studyz.theme') === 'dark') document.body.classList.add
 welcomePanel.hidden = false;
 if (messagesElement) messagesElement.hidden = true;
 chatMain.querySelector('.chat-header').hidden = false;
-chatTitle.textContent = '1 — Fundamental Quantities & Units';
+chatTitle.textContent = '1 — Basic Quantities and SI Units';
 renderStudyTool('flashcards');
 
 document.querySelectorAll('.lesson-nav-item').forEach(button => {
@@ -740,26 +740,26 @@ document.querySelectorAll('.lesson-nav-item').forEach(button => {
     if (button.dataset.lesson === 'l1') {
       showChatPage();
       welcomePanel.innerHTML = originalWelcomeHtml;
-      chatTitle.textContent = '1 — Fundamental Quantities & Units';
+      chatTitle.textContent = '1 — Basic Quantities and SI Units';
       rebindL1StudyTools();
       return;
     }
 
     const sectionTitles = {
-      l2: '2 — Motion in One Dimension',
-      l3: '3 — Vectors and Two-Dimensional Motion',
-      l4: '4 — The Laws of Motion',
-      l5: '5 — Forces and Newton’s Laws',
-      l6: '6 — Applications of Newton’s Laws',
-      l7: '7 — Circular Motion',
-      l8: '8 — Energy',
-      l9: '9 — Potential and Mechanical Energy',
-      l10: '10 — Momentum and Impulse',
-      l11: '11 — Conservation of Momentum',
-      l12: '12 — Rotational Motion I',
-      l13: '13 — Rotational Motion II',
-      l14: '14 — Static Equilibrium',
-      l15: '15 — The Law of Gravity'
+      l2: '2 — Moving in a Straight Line',
+      l3: '3 — Vectors and 2D Motion',
+      l4: '4 — Newton’s Motion Laws',
+      l5: '5 — Forces in Action',
+      l6: '6 — Solving with Newton’s Laws',
+      l7: '7 — Motion Around a Circle',
+      l8: '8 — Work and Energy Basics',
+      l9: '9 — Stored and Mechanical Energy',
+      l10: '10 — Momentum and Changing Motion',
+      l11: '11 — Momentum Before and After',
+      l12: '12 — Spinning: Kinematics',
+      l13: '13 — Torque and Rotation',
+      l14: '14 — Balance and Equilibrium',
+      l15: '15 — Gravity and Orbits'
     };
 
     showingAbout = false;
