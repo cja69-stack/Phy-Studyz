@@ -366,3 +366,38 @@ if (messagesElement) messagesElement.hidden = true;
 chatMain.querySelector('.chat-header').hidden = false;
 chatTitle.textContent = 'L1 — Fundamental Quantities & Units';
 renderStudyTool('learn');
+
+document.querySelectorAll('.lesson-nav-item').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.lesson-nav-item').forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+
+    if (button.dataset.lesson === 'l1') {
+      showChatPage();
+      return;
+    }
+
+    const sectionTitles = {
+      l2: 'L2 — Motion in One Dimension',
+      l3: 'L3 — Vectors',
+      l4: 'L4 — Projectiles',
+      l5: 'L5 — Newton’s Laws'
+    };
+
+    showingAbout = false;
+    document.body.classList.remove('about-mode');
+    document.querySelector('.chat-app').classList.remove('about-app');
+    chatMain.hidden = false;
+    chatMain.querySelector('.chat-header').hidden = false;
+    aboutView.hidden = true;
+    welcomePanel.hidden = false;
+    chatTitle.textContent = sectionTitles[button.dataset.lesson];
+
+    welcomePanel.innerHTML = `
+      <div class="lesson-heading">
+        <p class="eyebrow">Physics 1 lecture</p>
+        <h2>${escapeHtml(sectionTitles[button.dataset.lesson])}</h2>
+        <p>This section is ready for the file content. Add the lesson text to replace this placeholder with the complete rewritten lesson, examples, flashcards, and test.</p>
+      </div>`;
+  });
+});
