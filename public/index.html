@@ -8,11 +8,50 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="Studyz home"><span>S</span> Studyz</a>
-    <button class="icon-button" id="themeButton" type="button" aria-label="Toggle theme">◐</button>
-  </header>
+  <main class="chat-app">
+    <aside class="chat-sidebar">
+      <div class="sidebar-brand"><span class="brand-mark">S</span><strong>Studyz</strong></div>
+      <button class="new-chat-button" id="newChatButton" type="button"><span>＋</span> New study chat</button>
+      <div class="session-heading"><span>Study chats</span><button class="sidebar-icon" id="clearChatsButton" type="button" aria-label="Delete all chats">⌫</button></div>
+      <nav class="chat-list" id="chatList" aria-label="Saved study chats"></nav>
+      <button class="sidebar-about" id="aboutButton" type="button">About Studyz</button>
+    </aside>
 
+    <section class="chat-main">
+      <header class="chat-header">
+        <button class="mobile-menu" id="mobileMenuButton" type="button" aria-label="Open chats">☰</button>
+        <h1 id="chatTitle">New study chat</h1>
+        <button class="icon-button" id="themeButton" type="button" aria-label="Toggle theme">◐</button>
+      </header>
+      <div class="chat-content">
+        <div class="welcome" id="welcomePanel">
+          <span class="welcome-mark">S</span>
+          <h2>What are you studying?</h2>
+          <p>Paste notes, add a topic, or ask for a study plan. Your chat will be saved here.</p>
+          <div class="prompt-grid">
+            <button type="button" data-prompt="Create a study guide for biology: cells and organelles">Create a biology study guide</button>
+            <button type="button" data-prompt="Turn these notes into questions and answers:">Turn notes into flashcards</button>
+            <button type="button" data-prompt="Make a 30-minute study plan for my upcoming exam">Make a study plan</button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </div>
+      <form class="composer" id="composerForm">
+        <label class="sr-only" for="messageInput">Study message</label>
+        <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Message Studyz"></textarea>
+        <button class="send-button" type="submit" aria-label="Send message">↑</button>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="aboutDialog">
+    <div class="dialog-heading"><div><p class="eyebrow">About Studyz</p><h2>Study with organized recall.</h2></div><button class="icon-button" id="closeAboutButton" type="button" aria-label="Close">×</button></div>
+    <p>Studyz creates saved study sessions in your browser. Add topics or notes, receive a structured study response, review flashcard-style prompts, and return to each chat later.</p>
+    <p>Your sessions are stored locally on this device with browser storage. No account or database is required.</p>
+  </dialog>
+
+  <!-- Legacy application shell removed; saved study chats are handled by chat.js. -->
+  <!--
   <main class="app-shell">
     <aside class="sidebar">
       <nav aria-label="Main navigation">
@@ -95,7 +134,9 @@
       </section>
     </section>
   </main>
+  -->
 
+  <!--
   <dialog id="cardDialog">
     <form id="cardForm">
       <div class="dialog-heading"><h2 id="dialogTitle">New card</h2><button class="icon-button" id="closeDialogButton" type="button" aria-label="Close">×</button></div>
@@ -105,7 +146,8 @@
       <div class="dialog-actions"><button class="text-button" id="cancelButton" type="button">Cancel</button><button class="primary-button" type="submit">Save card</button></div>
     </form>
   </dialog>
+  -->
 
-  <script src="app.js"></script>
+  <script src="chat.js"></script>
 </body>
 </html>
