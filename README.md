@@ -24,7 +24,7 @@ Studyz exists to help students turn study material into active-recall practice. 
 
 ## Live website
 
-https://studyz-omega.vercel.app/?fresh=b292a90
+https://studyz-omega.vercel.app/?fresh=82acb45
 
 ## Deployment
 
