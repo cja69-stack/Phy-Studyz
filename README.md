@@ -1,15 +1,15 @@
 # Studyz
 
-A responsive flashcard study app built with plain HTML, CSS, JavaScript, Node.js, and Express.
+A Physics 1 study-chat app built with plain HTML, CSS, JavaScript, Node.js, and Express.
 
 ## Features
 
-- Create, edit, delete, search, and filter flashcards
-- Study cards one at a time
+- Create saved Physics 1 study chats
+- Practice kinematics, Newton's laws, energy, momentum, and rotation
 - Mark cards as mastered
 - Track reviews and study streaks
 - Persist cards and preferences in browser localStorage
-- Validate card submissions through an Express route
+- Validate chat submissions through an Express route
 
 ## Run locally
 
@@ -20,7 +20,7 @@ A responsive flashcard study app built with plain HTML, CSS, JavaScript, Node.js
 
 ## Project intent
 
-Studyz exists to help students turn study material into active-recall practice. Users create question-and-answer cards, search and filter their library, reveal answers during study sessions, mark cards as mastered, and track review totals and study streaks.
+Physics 1 Studyz helps students turn introductory mechanics topics into active-recall chats. Users can request kinematics, forces, energy, momentum, rotation, and problem-solving guides, then save and reopen each study session.
 
 ## Live website
 

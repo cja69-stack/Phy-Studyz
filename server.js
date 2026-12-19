@@ -7,6 +7,24 @@ const port = process.env.PORT || 3000;
 app.use(express.json({ limit: '20kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.post('/api/chats/validate', (request, response) => {
+  const { message } = request.body || {};
+
+  if (typeof message !== 'string') {
+    return response.status(400).json({ error: 'Study message must be text.' });
+  }
+
+  const cleanMessage = message.trim();
+  if (!cleanMessage) {
+    return response.status(400).json({ error: 'Study message cannot be empty.' });
+  }
+  if (cleanMessage.length > 4000) {
+    return response.status(400).json({ error: 'Study message is too large.' });
+  }
+
+  return response.json({ valid: true, message: cleanMessage });
+});
+
 app.post('/api/cards/validate', (request, response) => {
   const { question, answer } = request.body || {};
 

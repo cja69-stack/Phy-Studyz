@@ -16,13 +16,19 @@ const composer = document.querySelector('.composer');
 const chatMain = document.querySelector('#chatMain');
 let showingAbout = false;
 
-if (!chats.length) createChat('New study chat', false);
+if (!chats.length) createChat('Physics 1 study chat', false);
 if (!chats.some(chat => chat.id === activeChatId)) activeChatId = chats[0].id;
 
 function loadChats() {
   try {
     const saved = JSON.parse(localStorage.getItem(CHATS_KEY));
-    return Array.isArray(saved) ? saved : [];
+    if (!Array.isArray(saved)) return [];
+    return saved.map(chat => ({
+      ...chat,
+      title: chat.title === 'New study chat' || /biology|cell/i.test(chat.title)
+        ? 'Physics 1 study chat'
+        : chat.title
+    }));
   } catch {
     return [];
   }
@@ -37,7 +43,7 @@ function makeId() {
   return crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
 }
 
-function createChat(title = 'New study chat', select = true) {
+function createChat(title = 'Physics 1 study chat', select = true) {
   showingAbout = false;
   aboutView.hidden = true;
   composer.hidden = false;
@@ -143,15 +149,15 @@ function buildStudyResponse(message) {
   const text = message.trim();
   const lower = text.toLowerCase();
 
-  if (lower.includes('flashcard') || lower.includes('question') || lower.includes('answer')) {
-    return `# Flashcard study set\nFocus: ${titleFromMessage(text)}\n\n1. What is the main idea you need to remember?\nAnswer: State the idea in one clear sentence.\n\n2. What supporting detail makes the main idea understandable?\nAnswer: Add one example or explanation.\n\n3. How could this topic appear on a test?\nAnswer: Rewrite it as a short-answer or multiple-choice prompt.\n\n4. What is one mistake to avoid?\nAnswer: Identify a common confusion or incorrect assumption.\n\n5. How would you explain it in your own words?\nAnswer: Use a simple explanation without memorizing exact wording.`;
+  if (lower.includes('flashcard') || lower.includes('question') || lower.includes('newton') || lower.includes('answer')) {
+    return `# Physics 1 practice set\nTopic: ${titleFromMessage(text)}\n\n1. Define the key concept and identify its units.\nAnswer: State the definition and SI units.\n\n2. Which equations apply to this situation?\nAnswer: Choose only the equations that match the known and unknown variables.\n\n3. How should the free-body or motion diagram look?\nAnswer: Sketch forces or velocity and acceleration directions before solving.\n\n4. What is a common sign or unit mistake to avoid?\nAnswer: Check vector directions, units, and whether the equation is appropriate.\n\n5. Solve one numerical example and explain each step.\nAnswer: Substitute values, simplify units, calculate, and check whether the result is reasonable.`;
   }
 
-  if (lower.includes('study plan') || lower.includes('30-minute') || lower.includes('schedule')) {
-    return `# 30-minute study plan\n\n1. 5 minutes — Recall\nWrite down everything you remember before reviewing notes.\n\n2. 10 minutes — Review\nStudy the most difficult section and identify weak areas.\n\n3. 10 minutes — Practice\nAnswer questions without looking at the material.\n\n4. 5 minutes — Check and repeat\nCorrect mistakes and choose what to review next.`;
+  if (lower.includes('study plan') || lower.includes('30-minute') || lower.includes('schedule') || lower.includes('exam')) {
+    return `# 30-minute Physics 1 study plan\n\n1. 5 minutes — Concept recall\nWrite down relevant definitions, symbols, units, and equations.\n\n2. 8 minutes — Visual review\nSketch graphs or diagrams and explain their meaning.\n\n3. 12 minutes — Problem practice\nSolve one example and one test-style question without notes.\n\n4. 5 minutes — Error check\nReview signs, units, equations, and the reasonableness of your answer.`;
   }
 
-  return `# Study guide: ${titleFromMessage(text)}\n\n## Key idea\nIdentify the central concept and explain it in one sentence.\n\n## Build understanding\n- Break the topic into 3–5 smaller ideas.\n- Define unfamiliar terms before memorizing details.\n- Connect each idea to an example or real situation.\n\n## Active recall questions\n1. What is the main concept?\n2. Why is it important?\n3. How does it compare with a related idea?\n4. What example demonstrates it?\n5. What might be asked on a test?\n\n## Quick self-check\nClose your notes and explain the topic for two minutes. Then review only the points you could not recall.`;
+  return `# Physics 1 study guide: ${titleFromMessage(text)}\n\n## Core concept\nDefine the central idea and identify the quantity, direction, and SI units involved.\n\n## Equations and variables\n- List the relevant equation.\n- Identify each known and unknown variable.\n- Explain when the equation applies and when it does not.\n\n## Concept and diagram check\n- Draw a diagram: motion, forces, energy, or momentum as appropriate.\n- State the signs and directions used.\n- Describe the physical meaning of each term.\n\n## Active recall questions\n1. What physical quantity does this topic measure?\n2. What equation connects the variables?\n3. How should a diagram or graph be interpreted?\n4. What assumptions are required?\n5. How can dimensional analysis or a limiting case verify the answer?\n\n## Quick self-check\nSolve one short problem without notes. Then check units, vector directions, significant figures, and whether the result is physically reasonable.`;
 }
 
 async function sendMessage() {
@@ -159,7 +165,7 @@ async function sendMessage() {
   if (!content) return;
 
   const chat = activeChat();
-  if (chat.title === 'New study chat') chat.title = titleFromMessage(content);
+  if (/^(Physics 1 study chat|New study chat)$/i.test(chat.title)) chat.title = titleFromMessage(content);
 
   chat.messages.push({ role: 'user', content, createdAt: Date.now() });
   chat.updatedAt = Date.now();
@@ -181,8 +187,17 @@ async function sendMessage() {
   render();
 }
 
-composerForm.addEventListener('submit', event => {
+composerForm.addEventListener('submit', async event => {
   event.preventDefault();
+
+  try {
+    await fetch('/api/chats/validate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: messageInput.value })
+    });
+  } catch {}
+
   sendMessage();
 });
 
@@ -201,7 +216,7 @@ chatList.addEventListener('click', event => {
   if (deleteButton) {
     const id = deleteButton.dataset.deleteChat;
     chats = chats.filter(chat => chat.id !== id);
-    if (!chats.length) createChat('New study chat', true);
+    if (!chats.length) createChat('Physics 1 study chat', true);
     else if (activeChatId === id) activeChatId = chats[0].id;
     saveChats();
     render();
@@ -212,7 +227,7 @@ document.querySelector('#newChatButton').addEventListener('click', () => createC
 document.querySelector('#clearChatsButton').addEventListener('click', () => {
   if (!confirm('Delete all saved study chats?')) return;
   chats = [];
-  createChat('New study chat', true);
+  createChat('Physics 1 study chat', true);
 });
 
 document.querySelector('#aboutButton').addEventListener('click', showAboutPage);

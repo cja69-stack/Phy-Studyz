@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f6f1">
-  <title>Studyz</title>
+  <title>Studyz | Physics 1</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="chat-app">
     <aside class="chat-sidebar">
-      <div class="sidebar-brand"><span class="brand-mark">S</span><strong>Studyz</strong></div>
-      <button class="new-chat-button" id="newChatButton" type="button"><span>＋</span> New study chat</button>
+      <div class="sidebar-brand"><span class="brand-mark">P1</span><strong>Physics 1 Studyz</strong></div>
+      <button class="new-chat-button" id="newChatButton" type="button"><span>＋</span> New Physics 1 chat</button>
       <div class="session-heading"><span>Study chats</span><button class="sidebar-icon" id="clearChatsButton" type="button" aria-label="Delete all chats">⌫</button></div>
       <nav class="chat-list" id="chatList" aria-label="Saved study chats"></nav>
       <button class="sidebar-about" id="aboutButton" type="button">About Studyz</button>
@@ -20,19 +20,19 @@
     <section class="chat-main" id="chatMain">
       <header class="chat-header">
         <button class="mobile-menu" id="mobileMenuButton" type="button" aria-label="Open chats">☰</button>
-        <h1 id="chatTitle">New study chat</h1>
+        <h1 id="chatTitle">Physics 1 study chat</h1>
         <button class="icon-button" id="themeButton" type="button" aria-label="Toggle theme">◐</button>
       </header>
       <div class="chat-content">
         <section class="about-page" id="aboutView" hidden>
           <div class="about-inner">
             <p class="eyebrow">About Studyz</p>
-            <h2>Turn study material into recall.</h2>
-            <p class="about-lead">Studyz is a simple study workspace for turning a topic or set of notes into an organized conversation that supports active recall.</p>
+            <h2>Master Physics 1 through recall.</h2>
+            <p class="about-lead">Physics 1 Studyz turns mechanics topics and notes into organized study chats that support active recall, equation practice, and problem-solving review.</p>
             <div class="about-grid">
-              <article class="about-block"><span>01</span><h3>Why it exists</h3><p>Students often switch between notes, documents, practice tools, and saved questions. Studyz keeps each study topic in a single chat that can be reopened later.</p></article>
-              <article class="about-block"><span>02</span><h3>Who it is for</h3><p>It is designed for students reviewing vocabulary, preparing for tests, learning concepts, or reinforcing material in regular study sessions.</p></article>
-              <article class="about-block"><span>03</span><h3>The intent</h3><p>The goal is to encourage retrieval practice instead of passive rereading. Study guides, prompts, and study plans help you practice what you remember.</p></article>
+              <article class="about-block"><span>01</span><h3>Why it exists</h3><p>Physics 1 combines definitions, equations, graphs, and word problems. Studyz keeps each mechanics topic in a single chat that can be reopened later.</p></article>
+              <article class="about-block"><span>02</span><h3>Who it is for</h3><p>It is designed for Physics 1 students studying kinematics, forces, energy, momentum, rotation, and other introductory mechanics topics.</p></article>
+              <article class="about-block"><span>03</span><h3>The intent</h3><p>The goal is to build conceptual understanding and problem-solving habits through recall, equation practice, and structured review.</p></article>
             </div>
             <div class="about-workflow">
               <p class="eyebrow">How it works</p>
@@ -47,19 +47,19 @@
         </section>
         <div class="welcome" id="welcomePanel">
           <span class="welcome-mark">S</span>
-          <h2>What are you studying?</h2>
-          <p>Paste notes, add a topic, or ask for a study plan. Your chat will be saved here.</p>
+          <h2>What Physics 1 topic are you studying?</h2>
+          <p>Ask about a mechanics topic, paste notes, or prepare for a problem set. Your study chat will be saved here.</p>
           <div class="prompt-grid">
-            <button type="button" data-prompt="Create a study guide for biology: cells and organelles">Create a biology study guide</button>
-            <button type="button" data-prompt="Turn these notes into questions and answers:">Turn notes into flashcards</button>
-            <button type="button" data-prompt="Make a 30-minute study plan for my upcoming exam">Make a study plan</button>
+            <button type="button" data-prompt="Create a study guide for kinematics: displacement, velocity, and acceleration">Create a kinematics guide</button>
+            <button type="button" data-prompt="Turn Newton's laws into practice questions and answers:">Practice Newton's laws</button>
+            <button type="button" data-prompt="Make a 30-minute Physics 1 review plan for my exam">Make a Physics 1 study plan</button>
           </div>
         </div>
         <div class="messages" id="messages" aria-live="polite"></div>
       </div>
       <form class="composer" id="composerForm">
         <label class="sr-only" for="messageInput">Study message</label>
-        <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Message Studyz"></textarea>
+        <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Ask about a Physics 1 topic or problem"></textarea>
         <button class="send-button" type="submit" aria-label="Send message">↑</button>
       </form>
     </section>
