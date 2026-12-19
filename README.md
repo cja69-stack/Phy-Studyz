@@ -24,7 +24,7 @@ Physics 1 Studyz helps students turn introductory mechanics topics into active-r
 
 ## Live website
 
-https://studyz-omega.vercel.app/?fresh=82acb45
+https://studyz-omega.vercel.app/?fresh=854ac57
 
 ## Deployment
 
