@@ -11,7 +11,9 @@ const messageInput = document.querySelector('#messageInput');
 const chatTitle = document.querySelector('#chatTitle');
 const composerForm = document.querySelector('#composerForm');
 const sidebar = document.querySelector('.chat-sidebar');
-const aboutDialog = document.querySelector('#aboutDialog');
+const aboutView = document.querySelector('#aboutView');
+const composer = document.querySelector('.composer');
+let showingAbout = false;
 
 if (!chats.length) createChat('New study chat', false);
 if (!chats.some(chat => chat.id === activeChatId)) activeChatId = chats[0].id;
@@ -35,6 +37,9 @@ function makeId() {
 }
 
 function createChat(title = 'New study chat', select = true) {
+  showingAbout = false;
+  aboutView.hidden = true;
+  composer.hidden = false;
   const chat = {
     id: makeId(),
     title,
@@ -100,6 +105,25 @@ function render() {
   renderMessages();
 }
 
+function showAboutPage() {
+  showingAbout = true;
+  chatTitle.textContent = 'About Studyz';
+  aboutView.hidden = false;
+  welcomePanel.hidden = true;
+  messagesElement.hidden = true;
+  composer.hidden = true;
+  sidebar.classList.remove('open');
+}
+
+function showChatPage() {
+  showingAbout = false;
+  aboutView.hidden = true;
+  welcomePanel.hidden = activeChat().messages.length > 0;
+  messagesElement.hidden = activeChat().messages.length === 0;
+  composer.hidden = false;
+  render();
+}
+
 function titleFromMessage(message) {
   const clean = message.replace(/^(create|make|turn|help|explain|stud(?:y)?)\s*/i, '').trim();
   const firstSentence = clean.split(/[.!?\n]/)[0].trim();
@@ -159,6 +183,7 @@ chatList.addEventListener('click', event => {
   const deleteButton = event.target.closest('[data-delete-chat]');
 
   if (openButton) {
+    showChatPage();
     activeChatId = openButton.dataset.openChat;
     saveChats();
     sidebar.classList.remove('open');
@@ -182,8 +207,7 @@ document.querySelector('#clearChatsButton').addEventListener('click', () => {
   createChat('New study chat', true);
 });
 
-document.querySelector('#aboutButton').addEventListener('click', () => aboutDialog.showModal());
-document.querySelector('#closeAboutButton').addEventListener('click', () => aboutDialog.close());
+document.querySelector('#aboutButton').addEventListener('click', showAboutPage);
 
 document.querySelector('#mobileMenuButton').addEventListener('click', () => sidebar.classList.toggle('open'));
 document.querySelector('#themeButton').addEventListener('click', () => {

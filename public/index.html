@@ -24,6 +24,27 @@
         <button class="icon-button" id="themeButton" type="button" aria-label="Toggle theme">◐</button>
       </header>
       <div class="chat-content">
+        <section class="about-page" id="aboutView" hidden>
+          <div class="about-inner">
+            <p class="eyebrow">About Studyz</p>
+            <h2>Turn study material into recall.</h2>
+            <p class="about-lead">Studyz is a simple study workspace for turning a topic or set of notes into an organized conversation that supports active recall.</p>
+            <div class="about-grid">
+              <article class="about-block"><span>01</span><h3>Why it exists</h3><p>Students often switch between notes, documents, practice tools, and saved questions. Studyz keeps each study topic in a single chat that can be reopened later.</p></article>
+              <article class="about-block"><span>02</span><h3>Who it is for</h3><p>It is designed for students reviewing vocabulary, preparing for tests, learning concepts, or reinforcing material in regular study sessions.</p></article>
+              <article class="about-block"><span>03</span><h3>The intent</h3><p>The goal is to encourage retrieval practice instead of passive rereading. Study guides, prompts, and study plans help you practice what you remember.</p></article>
+            </div>
+            <div class="about-workflow">
+              <p class="eyebrow">How it works</p>
+              <ol>
+                <li><strong>Create</strong><span>Start a new study chat for a topic or paste notes into the message box.</span></li>
+                <li><strong>Ask</strong><span>Request a study guide, flashcards, active recall questions, or a study plan.</span></li>
+                <li><strong>Practice</strong><span>Answer the questions and explain the topic without looking at the source material.</span></li>
+                <li><strong>Return</strong><span>Select the saved chat again to continue studying where you left off.</span></li>
+              </ol>
+            </div>
+          </div>
+        </section>
         <div class="welcome" id="welcomePanel">
           <span class="welcome-mark">S</span>
           <h2>What are you studying?</h2>
@@ -43,12 +64,6 @@
       </form>
     </section>
   </main>
-
-  <dialog id="aboutDialog">
-    <div class="dialog-heading"><div><p class="eyebrow">About Studyz</p><h2>Study with organized recall.</h2></div><button class="icon-button" id="closeAboutButton" type="button" aria-label="Close">×</button></div>
-    <p>Studyz creates saved study sessions in your browser. Add topics or notes, receive a structured study response, review flashcard-style prompts, and return to each chat later.</p>
-    <p>Your sessions are stored locally on this device with browser storage. No account or database is required.</p>
-  </dialog>
 
   <!-- Legacy application shell removed; saved study chats are handled by chat.js. -->
   <!--
