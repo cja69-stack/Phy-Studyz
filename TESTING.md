@@ -37,6 +37,11 @@
 | TC-18 | About page | Open About Phy Studez | Copy describes 15 lectures, lesson formulas/examples, flashcards, tests, and theme behavior without obsolete chat-app claims | Pass locally |
 | TC-19 | Mobile layout | Open at 390 x 844 and 412 x 915 | Sidebar and content fit without horizontal overflow; lecture navigation remains usable | Pass locally |
 | TC-20 | Advanced lecture feature | Open a lesson and use flashcards and tests | Lecture content, formula blocks, worked example, flashcards, test score, and feedback all work together | Pass locally |
+| TC-21 | Small phone layout | Open at 360 x 800 and 375 x 812 | Main content, formula rows, worked examples, and actions fit with no horizontal overflow | Pass locally |
+| TC-22 | Tablet portrait | Open at 768 x 1024 and 820 x 1180 | Sidebar and lesson content remain usable, with responsive grids and no overlap | Pass locally |
+| TC-23 | Tablet landscape | Open at 1024 x 768 and 1180 x 820 | Sidebar, formulas, and lesson controls remain readable without clipping | Pass locally |
+| TC-24 | Laptop display | Open at 1366 x 768 and 1440 x 900 | Desktop layout remains balanced and content stays within the viewport | Pass locally |
+| TC-25 | Wide monitor | Open at 1920 x 1080 and 2560 x 1440 | Content does not stretch incorrectly or leave controls difficult to reach | Pass locally |
 
 ## Running tests
 
