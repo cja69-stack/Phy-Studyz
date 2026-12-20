@@ -1,0 +1,51 @@
+# Testing Report
+
+## Repository and deployment
+
+- GitHub repository: https://github.com/cja69-stack/Phy-Studyz
+- Deployed application: https://studyz-omega.vercel.app
+- Server entry point: `server.js`
+- Static application: `public/`
+- Automated test suite: `tests/server.test.js`
+
+## Automated test cases
+
+| ID | Item under test | Steps | Expected result | Actual result |
+|---|---|---|---|---|
+| TC-01 | Homepage | Request `/` and inspect the response | Returns 200 with the Phy Studez application | Pass |
+| TC-02 | 15 lesson tabs | Inspect the homepage HTML | All 15 `data-lesson` tabs are present, including Gravity and Orbits | Pass |
+| TC-03 | Static assets | Request `/styles.css` and `/chat.js` | Both assets return 200 and JavaScript contains the lesson data | Pass |
+| TC-04 | Chat route: valid input | POST valid text to `/api/chats/validate` | Returns 200 with `valid: true` and the submitted text | Pass |
+| TC-05 | Chat route: missing input | POST `{}` to `/api/chats/validate` | Returns 400 with a text-required error | Pass |
+| TC-06 | Chat route: empty input | POST whitespace as `message` | Returns 400 with an empty-message error | Pass |
+| TC-07 | Chat route: oversized input | POST more than 4000 characters | Returns 400 with a too-large error | Pass |
+| TC-08 | Card route: valid input | POST valid question and answer to `/api/cards/validate` | Returns 200 with `valid: true` | Pass |
+| TC-09 | Card route: missing input | POST only a question | Returns 400 with a field-type error | Pass |
+| TC-10 | Card route: oversized input | POST a question longer than 300 characters | Returns 400 with a too-large error | Pass |
+| TC-11 | Malformed JSON | Send malformed JSON to a POST route | Returns 400 with a malformed-JSON error | Pass |
+| TC-12 | SPA fallback | Request an unknown application path | Returns the application shell with 200 | Pass |
+
+## Browser test cases
+
+| ID | Item under test | Steps | Expected result | Actual result |
+|---|---|---|---|---|
+| TC-13 | 15 lecture navigation | Open the local or deployed site and select each lecture button | Every lecture opens its title, lesson points, example, and practice controls | Pass locally |
+| TC-14 | Inline formulas | Open representative lectures 2, 8, and 15 | Formulas appear below their matching lesson concepts, with no separate formula-sheet page | Pass locally |
+| TC-15 | Flashcard input | Select an answer, check it, and use Next card | Feedback identifies correct or incorrect answers and advances through available cards | Pass locally |
+| TC-16 | Test input | Leave questions unanswered, submit, then answer and resubmit | Unanswered questions are marked; the result shows score and total, and answered results are graded | Pass locally |
+| TC-17 | Theme control | Toggle the theme and reload | Theme changes and persists through browser localStorage | Pass locally |
+| TC-18 | About page | Open About Phy Studez | Copy describes 15 lectures, lesson formulas/examples, flashcards, tests, and theme behavior without obsolete chat-app claims | Pass locally |
+| TC-19 | Mobile layout | Open at 390 x 844 and 412 x 915 | Sidebar and content fit without horizontal overflow; lecture navigation remains usable | Pass locally |
+| TC-20 | Advanced lecture feature | Open a lesson and use flashcards and tests | Lecture content, formula blocks, worked example, flashcards, test score, and feedback all work together | Pass locally |
+
+## Running tests
+
+```powershell
+npm install
+npm test
+npm start
+```
+
+Open `http://localhost:3000` for browser testing.
+
+Automated tests cover homepage delivery, all 15 lecture tabs, static assets, both server validation routes, valid and invalid inputs, malformed JSON, and SPA fallback behavior.

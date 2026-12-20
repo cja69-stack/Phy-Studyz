@@ -42,20 +42,20 @@
         <section class="about-page" id="aboutView" hidden>
           <div class="about-inner">
             <p class="eyebrow">About Phy Studez</p>
-            <h2>Understand Physics 1 through clear lessons.</h2>
-            <p class="about-lead">Phy Studez turns Physics 1 mechanics topics and notes into organized study chats that support active recall, equation practice, and problem-solving review.</p>
+            <h2>Understand Physics 1 through 15 focused lectures.</h2>
+            <p class="about-lead">Phy Studez organizes introductory mechanics into clear lesson points with equations, worked examples, flashcards, and graded practice.</p>
             <div class="about-grid">
-              <article class="about-block"><span>01</span><h3>Why it exists</h3><p>Physics 1 combines definitions, equations, graphs, and word problems. Studyz keeps each mechanics topic in a single chat that can be reopened later.</p></article>
-              <article class="about-block"><span>02</span><h3>Who it is for</h3><p>It is designed for Physics 1 students studying kinematics, forces, energy, momentum, rotation, and other introductory mechanics topics.</p></article>
-              <article class="about-block"><span>03</span><h3>The intent</h3><p>The goal is to build conceptual understanding and problem-solving habits through recall, equation practice, and structured review.</p></article>
+              <article class="about-block"><span>01</span><h3>What it covers</h3><p>Study SI units, motion, vectors, forces, Newton’s laws, circular motion, energy, momentum, rotation, equilibrium, gravity, and orbits.</p></article>
+              <article class="about-block"><span>02</span><h3>How lessons are presented</h3><p>Each lecture is divided into clear concepts, followed by matching formulas, a worked example, and units-and-directions checks.</p></article>
+              <article class="about-block"><span>03</span><h3>How practice works</h3><p>Use multiple-choice flashcards to check recall, then take a graded test to identify which concepts need review.</p></article>
             </div>
             <div class="about-workflow">
               <p class="eyebrow">How it works</p>
               <ol>
-                <li><strong>Create</strong><span>Start a new study chat for a topic or paste notes into the message box.</span></li>
-                <li><strong>Ask</strong><span>Request a study guide, flashcards, active recall questions, or a study plan.</span></li>
-                <li><strong>Practice</strong><span>Answer the questions and explain the topic without looking at the source material.</span></li>
-                <li><strong>Return</strong><span>Select the saved chat again to continue studying where you left off.</span></li>
+                <li><strong>Choose</strong><span>Select one of the 15 ordered lectures from the sidebar.</span></li>
+                <li><strong>Review</strong><span>Read the lesson points and compare each concept with its matching formula and example.</span></li>
+                <li><strong>Recall</strong><span>Answer the flashcards and check each explanation immediately.</span></li>
+                <li><strong>Test</strong><span>Submit the lesson test for a percentage score and review missed questions.</span></li>
               </ol>
             </div>
           </div>
@@ -121,103 +121,6 @@
     </section>
   </main>
 
-  <!-- Legacy application shell removed; saved study chats are handled by chat.js. -->
-  <!--
-  <main class="app-shell">
-    <aside class="sidebar">
-      <nav aria-label="Main navigation">
-        <button class="nav-item active" data-view="about" type="button">About</button>
-        <button class="nav-item" data-view="deck" type="button">Cards</button>
-        <button class="nav-item" data-view="study" type="button">Study</button>
-        <button class="nav-item" data-view="stats" type="button">Stats</button>
-      </nav>
-      <button class="primary-button" id="newCardButton" type="button">+ New card</button>
-    </aside>
-
-    <section class="content">
-      <section class="view" id="deckView">
-        <div class="view-heading">
-          <div><p class="eyebrow">My library</p><h1>Study cards</h1></div>
-          <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search cards"></label>
-        </div>
-
-        <div class="filter-row">
-          <div class="segmented">
-            <button class="filter-button active" data-filter="all" type="button">All</button>
-            <button class="filter-button" data-filter="learning" type="button">Learning</button>
-            <button class="filter-button" data-filter="mastered" type="button">Mastered</button>
-          </div>
-          <span id="cardCount" class="card-count">0 cards</span>
-        </div>
-        <div class="card-grid" id="cardGrid"></div>
-      </section>
-
-      <section class="view" id="studyView">
-        <div class="study-header">
-          <button class="text-button" id="exitStudyButton" type="button">← Cards</button>
-          <span id="studyProgress">0 / 0</span>
-        </div>
-        <div class="study-stage" id="studyStage"></div>
-      </section>
-
-      <section class="view" id="statsView">
-        <p class="eyebrow">Your progress</p><h1>Study stats</h1>
-        <div class="stats-grid">
-          <article class="stat"><strong id="totalStat">0</strong><span>Total cards</span></article>
-          <article class="stat"><strong id="masteredStat">0</strong><span>Mastered</span></article>
-          <article class="stat"><strong id="reviewedStat">0</strong><span>Reviews</span></article>
-          <article class="stat"><strong id="streakStat">0</strong><span>Day streak</span></article>
-        </div>
-      </section>
-
-      <section class="view active" id="aboutView">
-        <p class="eyebrow">About Phy Studez</p>
-        <h1>Turn study material into recall.</h1>
-        <p class="about-lead">Studyz is a simple flashcard workspace for organizing information and practicing it through active recall.</p>
-
-        <div class="about-grid">
-          <article class="about-block">
-            <span class="about-number">01</span>
-            <h2>Why it exists</h2>
-            <p>Students often switch between notes, documents, and practice tools. Studyz keeps a small set of questions and answers in one focused place.</p>
-          </article>
-          <article class="about-block">
-            <span class="about-number">02</span>
-            <h2>Who it is for</h2>
-            <p>It is designed for students preparing for tests, reviewing vocabulary, learning concepts, or reinforcing material during regular study sessions.</p>
-          </article>
-          <article class="about-block">
-            <span class="about-number">03</span>
-            <h2>The intent</h2>
-            <p>The goal is to encourage retrieval practice instead of passive rereading. Cards, mastery marks, and study streaks provide a clear progress loop.</p>
-          </article>
-        </div>
-
-        <div class="workflow">
-          <p class="eyebrow">How it works</p>
-          <ol>
-            <li><strong>Create</strong><span>Add a question and answer to your card library.</span></li>
-            <li><strong>Search</strong><span>Find material or filter cards by learning status.</span></li>
-            <li><strong>Practice</strong><span>Reveal answers and mark cards as mastered or repeat them.</span></li>
-            <li><strong>Track</strong><span>Review totals, mastered cards, and daily study streaks.</span></li>
-          </ol>
-        </div>
-      </section>
-    </section>
-  </main>
-  -->
-
-  <!--
-  <dialog id="cardDialog">
-    <form id="cardForm">
-      <div class="dialog-heading"><h2 id="dialogTitle">New card</h2><button class="icon-button" id="closeDialogButton" type="button" aria-label="Close">×</button></div>
-      <label>Question<textarea id="questionInput" maxlength="300" required placeholder="What do you want to remember?"></textarea></label>
-      <label>Answer<textarea id="answerInput" maxlength="1000" required placeholder="Enter the answer"></textarea></label>
-      <p class="form-error" id="formError" role="alert"></p>
-      <div class="dialog-actions"><button class="text-button" id="cancelButton" type="button">Cancel</button><button class="primary-button" type="submit">Save card</button></div>
-    </form>
-  </dialog>
-  -->
 
   <script src="chat.js"></script>
 </body>
