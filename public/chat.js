@@ -115,6 +115,9 @@ function render() {
 function showAboutPage() {
   showingAbout = true;
   sidebar.classList.remove('open');
+  document.querySelectorAll('.lesson-nav-item').forEach(item => item.classList.remove('active'));
+  document.querySelector('#aboutButton').classList.add('active');
+  document.querySelector('#aboutButton').setAttribute('aria-current', 'page');
   document.body.classList.add('about-mode');
   document.querySelector('.chat-app').classList.add('about-app');
   chatMain.hidden = false;
@@ -126,6 +129,9 @@ function showAboutPage() {
 
 function showChatPage() {
   showingAbout = false;
+  document.querySelector('#aboutButton').classList.remove('active');
+  document.querySelector('#aboutButton').removeAttribute('aria-current');
+  document.querySelectorAll('.lesson-nav-item').forEach(item => item.classList.toggle('active', item.dataset.lesson === 'l1'));
   document.body.classList.remove('about-mode');
   document.querySelector('.chat-app').classList.remove('about-app');
   chatMain.hidden = false;
@@ -561,6 +567,8 @@ document.querySelectorAll('.lesson-nav-item').forEach(button => {
   button.addEventListener('click', () => {
     document.querySelectorAll('.lesson-nav-item').forEach(item => item.classList.remove('active'));
     button.classList.add('active');
+    document.querySelector('#aboutButton').classList.remove('active');
+    document.querySelector('#aboutButton').removeAttribute('aria-current');
 
     if (button.dataset.lesson === 'l1') {
       activeLesson = 'l1';

@@ -81,6 +81,7 @@ form label { display:grid; gap:8px; margin-top:18px; font-weight:700; } textarea
 .chat-delete { width:28px; height:28px; border:0; border-radius:6px; background:transparent; color:#9fb0a7; opacity:0; }
 .chat-row:hover .chat-delete { opacity:1; }
 .sidebar-about { min-height:42px; border:0; border-top:1px solid #33443b; background:transparent; color:#b9c6bf; text-align:left; padding:12px 6px 0; }
+.sidebar-about.active { border-radius:6px; background:#24483d; color:#edf3ee; border-left:3px solid #e9c868; padding-left:10px; }
 .chat-main { min-width:0; min-height:0; height:100vh; display:grid; grid-template-rows:64px minmax(0,1fr) auto; background:var(--surface); }
 .chat-header { display:flex; align-items:center; justify-content:space-between; padding:0 20px; border-bottom:1px solid var(--line); }
 .chat-header h1 { max-width:min(720px,60vw); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:16px; }

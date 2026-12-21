@@ -42,6 +42,7 @@
 | TC-23 | Tablet landscape | Open at 1024 x 768 and 1180 x 820 | Sidebar, formulas, and lesson controls remain readable without clipping | Pass locally |
 | TC-24 | Laptop display | Open at 1366 x 768 and 1440 x 900 | Desktop layout remains balanced and content stays within the viewport | Pass locally |
 | TC-25 | Wide monitor | Open at 1920 x 1080 and 2560 x 1440 | Content does not stretch incorrectly or leave controls difficult to reach | Pass locally |
+| TC-26 | Active sidebar selection | Open About, then select lecture 8 | About becomes active and no lecture is active; lecture 8 replaces About and becomes the sole active lecture | Pass locally |
 
 ## Running tests
 
