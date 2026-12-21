@@ -227,10 +227,23 @@ document.querySelector('#sidebarCloseButton').addEventListener('click', () => {
 document.querySelector('#sidebarOpenButton').addEventListener('click', () => {
   document.querySelector('.chat-app').classList.remove('sidebar-collapsed');
 });
-document.querySelector('#themeButton').addEventListener('click', () => {
-  document.body.classList.toggle('dark');
-  localStorage.setItem('studyz.theme', document.body.classList.contains('dark') ? 'dark' : 'light');
-});
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  document.body.classList.toggle('dark', isDark);
+  localStorage.setItem('studyz.theme', isDark ? 'dark' : 'light');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#202822' : '#f4f6f1');
+  document.querySelectorAll('#themeButton, #aboutThemeButton').forEach(button => {
+    button.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    button.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+  });
+}
+
+function toggleTheme() {
+  applyTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
+}
+
+document.querySelector('#themeButton').addEventListener('click', toggleTheme);
+document.querySelector('#aboutThemeButton').addEventListener('click', toggleTheme);
 
 const l1Flashcards = [
   { front: 'What are the three fundamental quantities emphasized in this lesson?', options: ['Length, mass, and time', 'Speed, force, and energy', 'Area, volume, and density'], answer: 0 },
@@ -555,7 +568,7 @@ chatMain.addEventListener('click', event => {
   }
 });
 
-if (localStorage.getItem('studyz.theme') === 'dark') document.body.classList.add('dark');
+applyTheme(localStorage.getItem('studyz.theme') === 'dark' ? 'dark' : 'light');
 showAboutPage();
 
 document.querySelectorAll('.lesson-nav-item').forEach(button => {

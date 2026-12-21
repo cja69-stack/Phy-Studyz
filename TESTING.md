@@ -45,6 +45,7 @@
 | TC-26 | Active sidebar selection | Open About, then select lecture 8 | About becomes active and no lecture is active; lecture 8 replaces About and becomes the sole active lecture | Pass locally |
 | TC-27 | Initial landing page | Load or refresh the website | The About Phy Studez page opens first and is marked active in the sidebar | Pass locally |
 | TC-28 | Phone About navigation | Open About at 360px width, tap the menu button, then select lecture 8 | The sidebar opens, selecting lecture 8 closes it, and lecture 8 becomes visible | Pass locally |
+| TC-29 | iPhone theme toggle | Open About at 390px width, toggle the theme, then reload | About changes between light and dark, the browser theme color updates, and the preference persists | Pass locally |
 
 ## Running tests
 
