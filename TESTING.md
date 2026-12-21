@@ -43,6 +43,7 @@
 | TC-24 | Laptop display | Open at 1366 x 768 and 1440 x 900 | Desktop layout remains balanced and content stays within the viewport | Pass locally |
 | TC-25 | Wide monitor | Open at 1920 x 1080 and 2560 x 1440 | Content does not stretch incorrectly or leave controls difficult to reach | Pass locally |
 | TC-26 | Active sidebar selection | Open About, then select lecture 8 | About becomes active and no lecture is active; lecture 8 replaces About and becomes the sole active lecture | Pass locally |
+| TC-27 | Initial landing page | Load or refresh the website | The About Phy Studez page opens first and is marked active in the sidebar | Pass locally |
 
 ## Running tests
 

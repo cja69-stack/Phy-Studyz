@@ -554,14 +554,8 @@ chatMain.addEventListener('click', event => {
   }
 });
 
-renderStudyTool('flashcards');
-
 if (localStorage.getItem('studyz.theme') === 'dark') document.body.classList.add('dark');
-welcomePanel.hidden = false;
-if (messagesElement) messagesElement.hidden = true;
-chatMain.querySelector('.chat-header').hidden = false;
-chatTitle.textContent = '1 — Basic Quantities and SI Units';
-renderStudyTool('flashcards');
+showAboutPage();
 
 document.querySelectorAll('.lesson-nav-item').forEach(button => {
   button.addEventListener('click', () => {
