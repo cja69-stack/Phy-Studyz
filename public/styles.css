@@ -1,5 +1,6 @@
 * { box-sizing: border-box; }
 :root { --paper:#f4f6f1; --surface:#fff; --ink:#1b2a24; --muted:#68766f; --line:#dce3dc; --green:#216b4d; --green-soft:#dceadf; --danger:#a74440; }
+:root[data-theme="dark"] body,
 body.dark { --paper:#19211d; --surface:#202c26; --ink:#edf3ee; --muted:#adbab2; --line:#39483f; --green-soft:#304a3b; }
 body { margin:0; min-height:100vh; background:var(--paper); color:var(--ink); font-family:"Segoe UI",sans-serif; }
 button,input,textarea { font:inherit; } button { cursor:pointer; }
@@ -336,6 +337,11 @@ body.dark .chat-main, body.dark .chat-header, body.dark .composer, body.dark .ab
     font-size:20px;
   }
   .about-theme-button {
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+    -webkit-appearance:none;
+    appearance:none;
+    pointer-events:auto;
     display:block;
     position:fixed;
     z-index:11;
@@ -355,6 +361,27 @@ body.dark .chat-main, body.dark .chat-header, body.dark .composer, body.dark .ab
     border-color:#d0b96c;
   }
   .about-inner { padding-top:72px; }
+  :root[data-theme="dark"] .about-page,
+  body.dark .about-page {
+    background:#202822 !important;
+    color:#edf3ee;
+  }
+  :root[data-theme="dark"] .about-inner > h2,
+  :root[data-theme="dark"] .about-block h3,
+  :root[data-theme="dark"] .about-workflow strong,
+  body.dark .about-inner > h2,
+  body.dark .about-block h3,
+  body.dark .about-workflow strong {
+    color:#edf3ee;
+  }
+  :root[data-theme="dark"] .about-lead,
+  :root[data-theme="dark"] .about-block p,
+  :root[data-theme="dark"] .about-workflow li span,
+  body.dark .about-lead,
+  body.dark .about-block p,
+  body.dark .about-workflow li span {
+    color:#adbab2;
+  }
 }
 
 @media(max-width:420px) {

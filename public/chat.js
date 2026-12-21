@@ -230,6 +230,7 @@ document.querySelector('#sidebarOpenButton').addEventListener('click', () => {
 function applyTheme(theme) {
   const isDark = theme === 'dark';
   document.body.classList.toggle('dark', isDark);
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
   localStorage.setItem('studyz.theme', isDark ? 'dark' : 'light');
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#202822' : '#f4f6f1');
   document.querySelectorAll('#themeButton, #aboutThemeButton').forEach(button => {
@@ -242,8 +243,12 @@ function toggleTheme() {
   applyTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
 }
 
-document.querySelector('#themeButton').addEventListener('click', toggleTheme);
-document.querySelector('#aboutThemeButton').addEventListener('click', toggleTheme);
+document.querySelectorAll('#themeButton, #aboutThemeButton').forEach(button => {
+  button.addEventListener('pointerup', toggleTheme);
+  button.addEventListener('click', event => {
+    if (event.detail === 0) toggleTheme();
+  });
+});
 
 const l1Flashcards = [
   { front: 'What are the three fundamental quantities emphasized in this lesson?', options: ['Length, mass, and time', 'Speed, force, and energy', 'Area, volume, and density'], answer: 0 },
