@@ -217,6 +217,7 @@ chatList.addEventListener('click', event => {
 });
 
 document.querySelector('#aboutButton').addEventListener('click', showAboutPage);
+document.querySelector('#aboutMobileMenuButton').addEventListener('click', () => sidebar.classList.toggle('open'));
 
 document.querySelector('#mobileMenuButton').addEventListener('click', () => sidebar.classList.toggle('open'));
 document.querySelector('#sidebarCloseButton').addEventListener('click', () => {
@@ -559,6 +560,7 @@ showAboutPage();
 
 document.querySelectorAll('.lesson-nav-item').forEach(button => {
   button.addEventListener('click', () => {
+    sidebar.classList.remove('open');
     document.querySelectorAll('.lesson-nav-item').forEach(item => item.classList.remove('active'));
     button.classList.add('active');
     document.querySelector('#aboutButton').classList.remove('active');

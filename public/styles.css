@@ -235,6 +235,7 @@ body.dark .chat-main, body.dark .composer { background:var(--surface); }
 .composer { border-radius:6px; border:2px solid #dce2d5; box-shadow:none; }
 .send-button { border-radius:4px; background:#17392f; }
 .about-page { background:#fbfcf8; }
+.about-mobile-menu { display:none; }
 .about-inner > h2 { font-family:Georgia,"Times New Roman",serif; }
 .about-block { border-top:3px solid #e9c868; }
 .about-workflow ol { gap:8px; }
@@ -299,6 +300,28 @@ body.dark .chat-main, body.dark .chat-header, body.dark .composer, body.dark .ab
   .about-lead { font-size:16px; }
   .about-grid { grid-template-columns:1fr; }
   .about-workflow ol { grid-template-columns:1fr; }
+}
+
+@media(max-width:760px) {
+  .chat-app.about-app .chat-sidebar,
+  .chat-sidebar.open {
+    z-index:30;
+  }
+  .about-mobile-menu {
+    display:block;
+    position:fixed;
+    z-index:11;
+    top:12px;
+    left:12px;
+    width:44px;
+    height:44px;
+    border:1px solid #4a6257;
+    border-radius:7px;
+    background:#20352d;
+    color:#edf3ee;
+    font-size:20px;
+  }
+  .about-inner { padding-top:72px; }
 }
 
 @media(max-width:420px) {
