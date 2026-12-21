@@ -48,6 +48,7 @@
 | TC-29 | iPhone theme toggle | Open About at 390px width, toggle the theme, then reload | About changes between light and dark, the browser theme color updates, and the preference persists | Pass locally |
 | TC-30 | Expanded sixth points | Open l2, l8, and l15 | Point 6 includes more topic-specific detail, and formulas, worked examples, flashcards, and tests remain unchanged | Pass locally |
 | TC-31 | iPhone Safari theme hardening | Open at 390px, tap the About theme button, then reload | The page switches theme without double activation, dark/light colors update, browser theme color updates, and preference persists | Pass locally |
+| TC-32 | Theme consistency across phone tabs | Switch themes and open About plus lectures 1, 8, and 15 | About and lecture views use matching light or dark surfaces for the full selected theme | Pass locally |
 
 ## Running tests
 

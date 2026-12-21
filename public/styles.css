@@ -411,3 +411,115 @@ body.dark .chat-main, body.dark .chat-header, body.dark .composer, body.dark .ab
 .flashcard-options label, .test-study fieldset, .test-study legend, .test-study label { background:transparent; color:#edf3ee; }
 .test-study fieldset.correct-answer { border:1px solid #88c79a; background:#20352d; }
 .test-study fieldset.wrong-answer { border:1px solid #d98b84; background:#20352d; }
+/* Keep the same theme surface across About and every lecture. */
+body:not(.dark) .chat-content,
+body:not(.dark) .chat-main,
+body:not(.dark) .chat-header,
+body:not(.dark) .lesson-page {
+  background:#fbfcf8;
+}
+body:not(.dark) .chat-main,
+body:not(.dark) .chat-header,
+body:not(.dark) .lesson-page {
+  color:#1b2a24;
+}
+body:not(.dark) .chat-header h1,
+body:not(.dark) .lesson-heading h2,
+body:not(.dark) .lesson-section h3,
+body:not(.dark) .quantity-grid strong,
+body:not(.dark) .worked-row strong,
+body:not(.dark) .unit-check-row strong,
+body:not(.dark) .flashcard-study h3,
+body:not(.dark) .test-study legend,
+body:not(.dark) .test-study label {
+  color:#1b2a24;
+}
+body:not(.dark) .chat-header .icon-button {
+  background:#fff;
+  color:#1b2a24;
+  border-color:#dce3dc;
+}
+body:not(.dark) .lesson-heading > p:last-child,
+body:not(.dark) .lesson-section p,
+body:not(.dark) .worked-example p,
+body:not(.dark) .unit-checklist,
+body:not(.dark) .tool-count,
+body:not(.dark) .quantity-grid span,
+body:not(.dark) .quantity-grid p,
+body:not(.dark) .worked-row span,
+body:not(.dark) .unit-check-row span {
+  color:#68766f;
+}
+body:not(.dark) .lesson-section,
+body:not(.dark) .worked-row,
+body:not(.dark) .unit-check-row,
+body:not(.dark) .test-study fieldset,
+body:not(.dark) .worked-example p,
+body:not(.dark) .quantity-grid article,
+body:not(.dark) .worked-example,
+body:not(.dark) .unit-check,
+body:not(.dark) .flashcard-study,
+body:not(.dark) .test-study,
+body:not(.dark) .learn-summary,
+body:not(.dark) .equation-display {
+  border-color:#dce2d5;
+}
+body:not(.dark) .equation-display,
+body:not(.dark) .quantity-grid article,
+body:not(.dark) .worked-example,
+body:not(.dark) .unit-check,
+body:not(.dark) .flashcard-study,
+body:not(.dark) .test-study,
+body:not(.dark) .learn-summary,
+body:not(.dark) .flashcard-options label,
+body:not(.dark) .study-tool-actions button,
+body:not(.dark) .test-study button {
+  background:#fff;
+  color:#1b2a24;
+}
+body:not(.dark) .equation-display i {
+  border-bottom-color:#1b2a24;
+}
+body:not(.dark) .warning-section {
+  background:#fffaf0;
+  border-color:#eadbb1;
+  color:#1b2a24;
+}
+body:not(.dark) .warning-section p {
+  color:#68766f;
+}
+body:not(.dark) .lesson-action {
+  background:#fff;
+  border-color:#cfd8cb;
+  color:#1b2a24;
+}
+body:not(.dark) .lesson-action.active {
+  background:#17392f;
+  border-color:#17392f;
+  color:#fff;
+}
+body:not(.dark) .flashcard-options label {
+  border-color:#dce2d5;
+}
+body:not(.dark) .study-tool-actions button,
+body:not(.dark) .test-study button {
+  border-color:#17392f;
+  color:#17392f;
+}
+body:not(.dark) .flashcard-feedback.correct,
+body:not(.dark) .test-result.correct {
+  color:#216b4d;
+}
+body:not(.dark) .flashcard-feedback.incorrect,
+body:not(.dark) .test-result.incorrect {
+  color:#a74440;
+}
+
+body.dark .chat-content,
+body.dark .lesson-page {
+  background:#202822;
+}
+body.dark .chat-content,
+body.dark .lesson-page {
+  color:#edf3ee;
+}
