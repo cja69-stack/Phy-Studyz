@@ -46,6 +46,7 @@
 | TC-27 | Initial landing page | Load or refresh the website | The About Phy Studez page opens first and is marked active in the sidebar | Pass locally |
 | TC-28 | Phone About navigation | Open About at 360px width, tap the menu button, then select lecture 8 | The sidebar opens, selecting lecture 8 closes it, and lecture 8 becomes visible | Pass locally |
 | TC-29 | iPhone theme toggle | Open About at 390px width, toggle the theme, then reload | About changes between light and dark, the browser theme color updates, and the preference persists | Pass locally |
+| TC-30 | Expanded sixth points | Open l2, l8, and l15 | Point 6 includes more topic-specific detail, and formulas, worked examples, flashcards, and tests remain unchanged | Pass locally |
 
 ## Running tests
 
