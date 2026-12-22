@@ -49,6 +49,7 @@
 | TC-30 | Expanded sixth points | Open l2, l8, and l15 | Point 6 includes more topic-specific detail, and formulas, worked examples, flashcards, and tests remain unchanged | Pass locally |
 | TC-31 | iPhone Safari theme hardening | Open at 390px, tap the About theme button, then reload | The page switches theme without double activation, dark/light colors update, browser theme color updates, and preference persists | Pass locally |
 | TC-32 | Theme consistency across phone tabs | Switch themes and open About plus lectures 1, 8, and 15 | About and lecture views use matching light or dark surfaces for the full selected theme | Pass locally |
+| TC-33 | About sidebar toggle | On desktop, open About, close the sidebar, then reopen it with the About-page arrow; repeat on a phone using the menu and sidebar close button | The sidebar closes and reopens without covering or shifting the About content incorrectly | Pass locally |
 
 ## Running tests
 

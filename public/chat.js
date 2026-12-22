@@ -217,6 +217,9 @@ chatList.addEventListener('click', event => {
 });
 
 document.querySelector('#aboutButton').addEventListener('click', showAboutPage);
+document.querySelector('#aboutSidebarOpenButton').addEventListener('click', () => {
+  document.querySelector('.chat-app').classList.remove('sidebar-collapsed');
+});
 document.querySelector('#aboutMobileMenuButton').addEventListener('click', () => sidebar.classList.toggle('open'));
 
 document.querySelector('#mobileMenuButton').addEventListener('click', () => sidebar.classList.toggle('open'));
